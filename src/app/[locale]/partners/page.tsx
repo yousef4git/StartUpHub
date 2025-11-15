@@ -116,22 +116,84 @@ export default async function PartnersPage({ params }: { params: { locale: strin
         )}
       </div>
 
-      {/* CTA Section */}
-      <section className="container max-w-7xl py-16">
-        <Card className="relative overflow-hidden border-0 bg-gradient-hero text-white shadow-2xl animate-scale-in">
-          <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]"></div>
-          <CardContent className="relative z-10 p-12 md:p-16 text-center">
-            <div className="inline-flex p-4 rounded-full bg-white/10 backdrop-blur-sm mb-6 animate-pulse">
-              <Handshake className="h-12 w-12 text-white" />
+      {/* Enhanced CTA Section */}
+      <section className="container max-w-7xl py-24 relative">
+        {/* Background with enhanced gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-cyan-600 to-blue-800 rounded-3xl blur-xl opacity-20"></div>
+        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 50%, #26C6DA 100%)'}}>
+          <div className="absolute inset-0 bg-grid-white/[0.08] bg-[size:20px_20px]" />
+
+          {/* Floating decorative elements */}
+          <div className="absolute top-6 right-6 w-16 h-16 bg-white/10 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '0s'}}></div>
+          <div className="absolute bottom-6 left-6 w-12 h-12 bg-cyan-300/20 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '1s'}}></div>
+          <div className="absolute top-1/2 left-8 w-8 h-8 bg-blue-300/20 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '2s'}}></div>
+
+          <CardContent className="relative z-10 p-16 md:p-20 text-center">
+            {/* Enhanced badge with sparkle effect */}
+            <div className="inline-flex items-center gap-3 glass rounded-full px-8 py-4 mb-8 animate-pulse backdrop-blur-lg bg-white/15 border border-white/20 shadow-xl">
+              <div className="relative">
+                <Handshake className="h-8 w-8 text-yellow-300 animate-pulse" />
+                <div className="absolute inset-0 bg-yellow-300/30 rounded-full blur-md animate-ping"></div>
+              </div>
+              <span className="text-lg font-semibold">{locale === 'ar' ? '🤝 شراكة استراتيجية' : '🤝 Strategic Partnership'}</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">
-              {locale === 'ar' ? 'كن شريكاً لنا' : 'Become a Partner'}
+
+            <h2 className="text-5xl md:text-7xl font-bold mb-8 drop-shadow-2xl leading-tight">
+              <span className="relative inline-block">
+                {locale === 'ar' ? 'كن شريكاً' : 'Become a'}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shine"></div>
+              </span>
+              <br />
+              <span className="relative inline-block text-cyan-100">
+                {locale === 'ar' ? 'لنا' : 'Partner'}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-200/40 to-transparent animate-shine" style={{animationDelay: '0.5s'}}></div>
+              </span>
             </h2>
-            <p className="text-xl md:text-2xl mb-10 text-white/95 max-w-2xl mx-auto drop-shadow-md">
+
+            {/* Animated separator */}
+            <div className="flex justify-center mb-10">
+              <div className="relative w-32 h-1 bg-gradient-to-r from-transparent via-white/60 to-transparent rounded-full">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-300 to-transparent animate-pulse rounded-full"></div>
+              </div>
+            </div>
+
+            <p className="text-xl md:text-2xl mb-12 text-blue-50 max-w-3xl mx-auto drop-shadow-lg font-light leading-relaxed">
               {locale === 'ar'
-                ? 'انضم إلى شبكة شركائنا ودعم مجتمع ريادة الأعمال'
-                : 'Join our partner network and support the entrepreneurial community'}
+                ? 'انضم إلى شبكة شركائنا الاستراتيجيين وكن جزءاً من دعم مجتمع ريادة الأعمال في الرياض'
+                : 'Join our strategic partner network and be part of supporting Riyadh\'s entrepreneurial community'}
             </p>
+
+            <div className="flex flex-wrap gap-6 justify-center">
+              <Button
+                size="lg"
+                className="bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-800 h-16 px-12 text-lg font-bold shadow-2xl hover-scale group transition-all duration-500 rounded-2xl border-2 border-white/50 hover:border-blue-200"
+                asChild
+              >
+                <Link href={`/${locale}/contact`} className="flex items-center gap-3">
+                  <div className="p-2 bg-blue-100 rounded-xl group-hover:bg-blue-200 transition-colors">
+                    <Handshake className="h-5 w-5 text-blue-600" />
+                  </div>
+                  {locale === 'ar' ? 'تواصل معنا' : 'Contact Us'}
+                  <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
+
+            {/* Additional trust indicators */}
+            <div className="mt-12 flex flex-wrap justify-center gap-8 text-center">
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'شراكة طويلة الأمد' : 'Long-term Partnership'}</span>
+              </div>
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'دعم متبادل' : 'Mutual Support'}</span>
+              </div>
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse" style={{animationDelay: '1s'}}></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'نمو مشترك' : 'Shared Growth'}</span>
+              </div>
+            </div>
           </CardContent>
         </Card>
       </section>

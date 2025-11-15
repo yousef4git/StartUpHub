@@ -256,30 +256,63 @@ export default async function HomePage({ params }: { params: { locale: string } 
         </div>
       </section>
 
-      {/* CTA Section with Blue Gradient */}
-      <section className="container py-20">
-        <Card className="relative overflow-hidden border-0 text-white animate-scale-in" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 100%)'}}>
+      {/* CTA Section with Enhanced Blue Gradient */}
+      <section className="container py-24 relative">
+        {/* Background with enhanced gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-cyan-600 to-blue-800 rounded-3xl blur-xl opacity-20"></div>
+        <Card className="relative overflow-hidden border-0 text-white animate-scale-in shadow-2xl" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 50%, #26C6DA 100%)'}}>
           <div className="absolute inset-0 bg-grid-white/[0.08] bg-[size:20px_20px]" />
-          <CardContent className="relative z-10 p-12 md:p-16 text-center">
-            <div className="inline-flex p-4 rounded-full bg-white/10 backdrop-blur-sm mb-6 animate-pulse">
-              <Zap className="h-12 w-12 text-blue-200" />
+
+          {/* Floating decorative elements */}
+          <div className="absolute top-6 right-6 w-16 h-16 bg-white/10 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '0s'}}></div>
+          <div className="absolute bottom-6 left-6 w-12 h-12 bg-cyan-300/20 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '1s'}}></div>
+          <div className="absolute top-1/2 left-8 w-8 h-8 bg-blue-300/20 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '2s'}}></div>
+
+          <CardContent className="relative z-10 p-16 md:p-20 text-center">
+            {/* Enhanced badge with sparkle effect */}
+            <div className="inline-flex items-center gap-3 glass rounded-full px-8 py-4 mb-8 animate-pulse backdrop-blur-lg bg-white/15 border border-white/20 shadow-xl">
+              <div className="relative">
+                <Zap className="h-8 w-8 text-yellow-300 animate-pulse" />
+                <div className="absolute inset-0 bg-yellow-300/30 rounded-full blur-md animate-ping"></div>
+              </div>
+              <span className="text-lg font-semibold">{locale === 'ar' ? '🚀 ابدأ رحلتك اليوم' : '🚀 Start Your Journey Today'}</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 drop-shadow-lg">
-              {locale === 'ar' ? 'هل أنت جاهز للانضمام؟' : 'Ready to Join?'}
+
+            <h2 className="text-5xl md:text-7xl font-bold mb-8 drop-shadow-2xl leading-tight">
+              <span className="relative inline-block">
+                {locale === 'ar' ? 'هل أنت جاهز' : 'Are You Ready'}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shine"></div>
+              </span>
+              <br />
+              <span className="relative inline-block text-cyan-100">
+                {locale === 'ar' ? 'للانضمام؟' : 'to Join?'}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-200/40 to-transparent animate-shine" style={{animationDelay: '0.5s'}}></div>
+              </span>
             </h2>
-            <p className="text-xl md:text-2xl mb-10 text-blue-50 max-w-2xl mx-auto drop-shadow-md">
+
+            {/* Animated separator */}
+            <div className="flex justify-center mb-10">
+              <div className="relative w-32 h-1 bg-gradient-to-r from-transparent via-white/60 to-transparent rounded-full">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-300 to-transparent animate-pulse rounded-full"></div>
+              </div>
+            </div>
+
+            <p className="text-xl md:text-2xl mb-12 text-blue-50 max-w-3xl mx-auto drop-shadow-lg font-light leading-relaxed">
               {locale === 'ar'
-                ? 'اكتشف خطط العضوية لدينا واختر الأنسب لك'
-                : 'Explore our membership plans and choose what suits you best'}
+                ? 'انضم إلى مجتمع رواد الأعمال في الرياض واكتشف فرصاً لا حصر لها لتنمية أعمالك'
+                : 'Join Riyadh\'s entrepreneurial community and discover endless opportunities to grow your business'}
             </p>
-            <div className="flex flex-wrap gap-4 justify-center">
+
+            <div className="flex flex-wrap gap-6 justify-center">
               <Button
                 size="lg"
-                className="bg-white text-[#00415a] hover:bg-blue-50 h-14 px-10 text-lg font-bold shadow-2xl hover-scale group transition-all duration-300"
+                className="bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-800 h-16 px-12 text-lg font-bold shadow-2xl hover-scale group transition-all duration-500 rounded-2xl border-2 border-white/50 hover:border-blue-200"
                 asChild
               >
-                <Link href={`/${locale}/memberships`} className="flex items-center gap-2">
-                  <Target className="h-5 w-5" />
+                <Link href={`/${locale}/memberships`} className="flex items-center gap-3">
+                  <div className="p-2 bg-blue-100 rounded-xl group-hover:bg-blue-200 transition-colors">
+                    <Target className="h-5 w-5 text-blue-600" />
+                  </div>
                   {locale === 'ar' ? 'استكشف العضويات' : 'Explore Memberships'}
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
@@ -287,14 +320,32 @@ export default async function HomePage({ params }: { params: { locale: string } 
 
               <Button
                 size="lg"
-                variant="outline"
-                className="border-2 border-white/80 text-white hover:bg-white hover:text-[#00415a] h-14 px-10 text-lg font-bold shadow-2xl hover-scale group transition-all duration-300 flex items-center gap-2"
+                className="bg-transparent border-2 border-white/90 text-white hover:bg-white hover:text-slate-800 h-16 px-12 text-lg font-bold shadow-2xl hover-scale group transition-all duration-500 rounded-2xl backdrop-blur-sm hover:shadow-white/25"
                 asChild
               >
-                <Link href={`/${locale}/contact`}>
+                <Link href={`/${locale}/contact`} className="flex items-center gap-3">
+                  <div className="p-2 bg-white/20 rounded-xl group-hover:bg-slate-200 transition-colors">
+                    <Sparkles className="h-5 w-5" />
+                  </div>
                   {locale === 'ar' ? 'تواصل معنا' : 'Contact Us'}
                 </Link>
               </Button>
+            </div>
+
+            {/* Additional stats or trust indicators */}
+            <div className="mt-12 flex flex-wrap justify-center gap-8 text-center">
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'متاح 24/7' : 'Available 24/7'}</span>
+              </div>
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'دعم فني' : 'Technical Support'}</span>
+              </div>
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse" style={{animationDelay: '1s'}}></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'استشارات مجانية' : 'Free Consultation'}</span>
+              </div>
             </div>
           </CardContent>
         </Card>

@@ -139,33 +139,96 @@ export default async function EventsPage({ params }: { params: { locale: string 
         )}
       </div>
 
-      {/* CTA Section */}
-      <section className="container max-w-7xl py-24">
-        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 100%)'}}>
-          <div className="absolute inset-0 bg-grid-white/[0.08] bg-[size:20px_20px]"></div>
+      {/* Enhanced CTA Section */}
+      <section className="container max-w-7xl py-24 relative">
+        {/* Background with enhanced gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-cyan-600 to-blue-800 rounded-3xl blur-xl opacity-20"></div>
+        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 50%, #26C6DA 100%)'}}>
+          <div className="absolute inset-0 bg-grid-white/[0.08] bg-[size:20px_20px]" />
+
+          {/* Floating decorative elements */}
+          <div className="absolute top-6 right-6 w-16 h-16 bg-white/10 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '0s'}}></div>
+          <div className="absolute bottom-6 left-6 w-12 h-12 bg-cyan-300/20 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '1s'}}></div>
+          <div className="absolute top-1/2 left-8 w-8 h-8 bg-blue-300/20 rounded-full blur-sm animate-float opacity-60" style={{animationDelay: '2s'}}></div>
+
           <CardContent className="relative z-10 p-16 md:p-20 text-center">
-            <div className="inline-flex p-6 rounded-3xl bg-white/10 backdrop-blur-sm mb-8 animate-pulse shadow-xl">
-              <Calendar className="h-16 w-16 text-white" />
+            {/* Enhanced badge with sparkle effect */}
+            <div className="inline-flex items-center gap-3 glass rounded-full px-8 py-4 mb-8 animate-pulse backdrop-blur-lg bg-white/15 border border-white/20 shadow-xl">
+              <div className="relative">
+                <Users className="h-8 w-8 text-yellow-300 animate-pulse" />
+                <div className="absolute inset-0 bg-yellow-300/30 rounded-full blur-md animate-ping"></div>
+              </div>
+              <span className="text-lg font-semibold">{locale === 'ar' ? '👥 كن جزءاً من المجتمع' : '👥 Be Part of the Community'}</span>
             </div>
-            <h2 className="text-5xl md:text-6xl font-bold mb-8 drop-shadow-xl">
-              {locale === 'ar' ? 'انضم إلى مجتمعنا' : 'Join Our Community'}
+
+            <h2 className="text-5xl md:text-7xl font-bold mb-8 drop-shadow-2xl leading-tight">
+              <span className="relative inline-block">
+                {locale === 'ar' ? 'انضم إلى' : 'Join Our'}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shine"></div>
+              </span>
+              <br />
+              <span className="relative inline-block text-cyan-100">
+                {locale === 'ar' ? 'مجتمعنا' : 'Community'}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-200/40 to-transparent animate-shine" style={{animationDelay: '0.5s'}}></div>
+              </span>
             </h2>
+
+            {/* Animated separator */}
+            <div className="flex justify-center mb-10">
+              <div className="relative w-32 h-1 bg-gradient-to-r from-transparent via-white/60 to-transparent rounded-full">
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-300 to-transparent animate-pulse rounded-full"></div>
+              </div>
+            </div>
+
             <p className="text-xl md:text-2xl mb-12 text-blue-50 max-w-3xl mx-auto drop-shadow-lg font-light leading-relaxed">
               {locale === 'ar'
-                ? 'كن جزءاً من فعالياتنا وتواصل مع رواد الأعمال والمبتكرين'
-                : 'Be part of our events and connect with entrepreneurs and innovators'}
+                ? 'انضم إلى شبكة رواد الأعمال والمبتكرين في الرياض واكتشف فرص التعاون والنمو'
+                : 'Join Riyadh\'s network of entrepreneurs and innovators and discover collaboration and growth opportunities'}
             </p>
+
             <div className="flex flex-wrap gap-6 justify-center">
               <Button
                 size="lg"
-                className="bg-white text-slate-700 hover:bg-blue-50 h-16 px-12 text-lg font-semibold shadow-2xl hover-scale group rounded-2xl transition-all duration-500"
+                className="bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-800 h-16 px-12 text-lg font-bold shadow-2xl hover-scale group transition-all duration-500 rounded-2xl border-2 border-white/50 hover:border-blue-200"
                 asChild
               >
                 <Link href={`/${locale}/contact`} className="flex items-center gap-3">
+                  <div className="p-2 bg-blue-100 rounded-xl group-hover:bg-blue-200 transition-colors">
+                    <Sparkles className="h-5 w-5 text-blue-600" />
+                  </div>
                   {tCommon('contactUs')}
-                  <Sparkles className="h-5 w-5 group-hover:rotate-12 transition-transform" />
+                  <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
+
+              <Button
+                size="lg"
+                className="bg-transparent border-2 border-white/90 text-white hover:bg-white hover:text-slate-800 h-16 px-12 text-lg font-bold shadow-2xl hover-scale group transition-all duration-500 rounded-2xl backdrop-blur-sm hover:shadow-white/25"
+                asChild
+              >
+                <Link href={`/${locale}/memberships`} className="flex items-center gap-3">
+                  <div className="p-2 bg-white/20 rounded-xl group-hover:bg-slate-200 transition-colors">
+                    <Calendar className="h-5 w-5" />
+                  </div>
+                  {locale === 'ar' ? 'احجز مقعداً' : 'Reserve a Seat'}
+                </Link>
+              </Button>
+            </div>
+
+            {/* Additional trust indicators */}
+            <div className="mt-12 flex flex-wrap justify-center gap-8 text-center">
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'فعاليات شهرية' : 'Monthly Events'}</span>
+              </div>
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'شبكة واسعة' : 'Wide Network'}</span>
+              </div>
+              <div className="flex items-center gap-2 text-blue-100">
+                <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse" style={{animationDelay: '1s'}}></div>
+                <span className="text-sm font-medium">{locale === 'ar' ? 'فرص تعاون' : 'Collaboration'}</span>
+              </div>
             </div>
           </CardContent>
         </Card>
