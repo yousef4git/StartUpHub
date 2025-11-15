@@ -22,30 +22,84 @@ export default async function MembershipsPage({ params }: { params: { locale: st
 
   return (
     <div className="flex flex-col gap-16">
-      {/* Hero Section with Soft Blue Gradient Background */}
-      <section className="relative overflow-hidden py-24 md:py-36 -mt-6" style={{background: 'linear-gradient(135deg, #E0F2FE 0%, #B3E5FC 30%, #81D4FA 60%, #4FC3F7 100%)'}}>
-        <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:40px_40px]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/30" />
+      {/* Ultimate Membership Hero Section */}
+      <section className="relative overflow-hidden py-28 md:py-40 -mt-6" style={{background: 'linear-gradient(135deg, #E0F2FE 0%, #B3E5FC 25%, #81D4FA 50%, #4FC3F7 75%, #29B6F6 100%)'}}>
+        <div className="absolute inset-0 bg-grid-white/[0.06] bg-[size:50px_50px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/35" />
+
+        {/* Enhanced background blur effects */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/15 via-cyan-500/10 to-blue-800/15 rounded-3xl blur-2xl opacity-60"></div>
 
         <div className="container relative z-10">
-          <div className="text-center max-w-4xl mx-auto animate-fade-in-up">
-            <Badge className="mb-8 glass inline-flex items-center gap-3 px-8 py-4 text-sm font-medium text-slate-700 shadow-xl backdrop-blur-lg bg-white/60 border border-white/40 rounded-2xl hover:bg-white/70 transition-all duration-500">
-              <Star className="h-5 w-5" />
-              {locale === 'ar' ? 'خطط مرنة لكل الاحتياجات' : 'Flexible Plans for All Needs'}
-            </Badge>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-slate-800 mb-8 drop-shadow-xl animate-fade-in-up stagger-1">
-              {t('title')}
+          <div className="text-center max-w-5xl mx-auto animate-fade-in-up">
+            {/* Enhanced Badge with Sparkle Effect */}
+            <div className="inline-flex items-center gap-4 glass rounded-full px-10 py-5 text-lg font-semibold text-slate-700 shadow-2xl backdrop-blur-xl bg-white/70 border-2 border-white/50 rounded-3xl hover:bg-white/80 transition-all duration-700 hover:scale-105 animate-pulse mb-8">
+              <div className="relative">
+                <Star className="h-7 w-7 text-yellow-400 animate-pulse" />
+                <div className="absolute inset-0 bg-yellow-400/40 rounded-full blur-lg animate-ping"></div>
+              </div>
+              <span className="font-bold">{locale === 'ar' ? '⭐ خطط مرنة لكل الاحتياجات' : '⭐ Flexible Plans for All Needs'}</span>
+            </div>
+
+            {/* Ultimate Main Heading with Multi-layer Shine Effects */}
+            <h1 className="text-6xl md:text-8xl font-black tracking-tight text-slate-800 animate-fade-in-up stagger-1 drop-shadow-2xl mt-12 leading-tight">
+              <span className="relative inline-block block mb-4">
+                <span className="relative z-10">
+                  {locale === 'ar' ? 'عضويات متنوعة' : 'Membership Plans'}
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-400/50 to-transparent animate-shine rounded-lg"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-300/30 to-transparent animate-shine rounded-lg" style={{animationDelay: '0.3s'}}></div>
+              </span>
+              <span className="relative inline-block text-blue-700">
+                <span className="relative z-10">
+                  {locale === 'ar' ? 'للشركات الناشئة' : 'for Startups'}
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent animate-shine rounded-lg"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/40 to-transparent animate-shine rounded-lg" style={{animationDelay: '0.6s'}}></div>
+              </span>
             </h1>
-            <p className="text-xl md:text-2xl text-slate-700 drop-shadow-sm animate-fade-in-up stagger-2 font-light leading-relaxed">
-              {t('subtitle')}
+
+            {/* Enhanced Animated Separator */}
+            <div className="flex justify-center mt-12 mb-12">
+              <div className="relative">
+                <div className="w-40 h-2 bg-gradient-to-r from-transparent via-slate-400/60 to-transparent rounded-full">
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/80 to-transparent animate-pulse rounded-full"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent animate-pulse rounded-full" style={{animationDelay: '0.5s'}}></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Enhanced Description */}
+            <p className="max-w-4xl text-2xl md:text-3xl text-slate-700 animate-fade-in-up stagger-2 drop-shadow-lg leading-relaxed font-light">
+              {locale === 'ar'
+                ? 'اختر الخطة المثالية لشركتك الناشئة من بين مجموعة متنوعة من العضويات المصممة خصيصاً لتلبية احتياجاتك وتساعدك على النمو والنجاح'
+                : 'Choose the perfect plan for your startup from our diverse range of memberships specially designed to meet your needs and help you grow and succeed'}
             </p>
+
+            {/* Trust Indicators */}
+            <div className="flex flex-wrap justify-center gap-8 mt-12">
+              <div className="flex items-center gap-3 text-slate-600 animate-fade-in-up stagger-3">
+                <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse shadow-lg"></div>
+                <span className="text-lg font-medium">{locale === 'ar' ? 'مرونة كاملة' : 'Full Flexibility'}</span>
+              </div>
+              <div className="flex items-center gap-3 text-slate-600 animate-fade-in-up stagger-4">
+                <div className="w-3 h-3 bg-blue-400 rounded-full animate-pulse shadow-lg" style={{animationDelay: '0.5s'}}></div>
+                <span className="text-lg font-medium">{locale === 'ar' ? 'دعم فني 24/7' : '24/7 Support'}</span>
+              </div>
+              <div className="flex items-center gap-3 text-slate-600 animate-fade-in-up stagger-5">
+                <div className="w-3 h-3 bg-cyan-400 rounded-full animate-pulse shadow-lg" style={{animationDelay: '1s'}}></div>
+                <span className="text-lg font-medium">{locale === 'ar' ? 'نمو مضمون' : 'Guaranteed Growth'}</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Decorative elements - Soft Blue theme */}
-        <div className="absolute top-20 left-10 w-80 h-80 bg-blue-200/30 rounded-full blur-3xl animate-float opacity-70" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-200/25 rounded-full blur-3xl animate-float opacity-70" style={{animationDelay: '1s'}} />
-        <div className="absolute top-1/2 right-1/4 w-64 h-64 bg-blue-300/20 rounded-full blur-3xl animate-float opacity-70" style={{animationDelay: '2s'}} />
+        {/* Ultimate Decorative Elements */}
+        <div className="absolute top-24 left-12 w-96 h-96 bg-blue-200/40 rounded-full blur-3xl animate-float opacity-80" />
+        <div className="absolute bottom-24 right-12 w-80 h-80 bg-cyan-200/35 rounded-full blur-3xl animate-float opacity-80" style={{animationDelay: '1s'}} />
+        <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-blue-300/30 rounded-full blur-3xl animate-float opacity-80" style={{animationDelay: '2s'}} />
+        <div className="absolute bottom-1/3 left-1/4 w-64 h-64 bg-sky-200/40 rounded-full blur-3xl animate-float opacity-80" style={{animationDelay: '3s'}} />
+        <div className="absolute top-1/4 left-1/3 w-48 h-48 bg-indigo-200/35 rounded-full blur-2xl animate-float opacity-70" style={{animationDelay: '4s'}} />
       </section>
 
       {/* VAT Notice - Enhanced */}
