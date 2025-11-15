@@ -1,0 +1,191 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  USER
+  EMPLOYEE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      UserRole @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  auditLogs AuditLog[]
+
+  @@map("users")
+}
+
+enum OfficeStatus {
+  AVAILABLE
+  RENTED
+  MAINTENANCE
+}
+
+model Office {
+  id              String        @id @default(cuid())
+  name            String
+  sizeSqm         Float
+  photos          String[]      @default([])
+  status          OfficeStatus  @default(AVAILABLE)
+  monthlyPriceSar Decimal       @db.Decimal(10, 2)
+  floor           Int?
+  amenities       String[]      @default([])
+  externalRef     String?       @unique
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  contracts Contract[]
+
+  @@map("offices")
+}
+
+enum ContractStatus {
+  ACTIVE
+  PENDING
+  ENDED
+}
+
+model Contract {
+  id              String         @id @default(cuid())
+  officeId        String
+  tenantName      String
+  startDate       DateTime
+  endDate         DateTime?
+  monthlyPriceSar Decimal        @db.Decimal(10, 2)
+  status          ContractStatus @default(PENDING)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  office Office @relation(fields: [officeId], references: [id], onDelete: Cascade)
+
+  @@map("contracts")
+}
+
+model Room {
+  id             String   @id @default(cuid())
+  name           String
+  capacity       Int
+  hourlyPriceSar Decimal  @db.Decimal(10, 2)
+  amenities      String[] @default([])
+  isPublic       Boolean  @default(true)
+  externalRef    String?  @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("rooms")
+}
+
+model Event {
+  id             String   @id @default(cuid())
+  title_ar       String
+  title_en       String
+  slug           String   @unique
+  startAt        DateTime
+  endAt          DateTime
+  location       String
+  capacity       Int?
+  description_ar String   @db.Text
+  description_en String   @db.Text
+  coverImg       String?
+  isPublished    Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  rsvps RSVP[]
+
+  @@map("events")
+}
+
+enum RSVPStatus {
+  CONFIRMED
+  WAITING
+}
+
+model RSVP {
+  id        String     @id @default(cuid())
+  eventId   String
+  name      String
+  email     String
+  company   String?
+  count     Int        @default(1)
+  status    RSVPStatus @default(CONFIRMED)
+  createdAt DateTime   @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@map("rsvps")
+}
+
+model Company {
+  id          String   @id @default(cuid())
+  name        String
+  oneLiner_ar String
+  oneLiner_en String
+  logoUrl     String?
+  website     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("companies")
+}
+
+model Partner {
+  id             String   @id @default(cuid())
+  name           String
+  logoUrl        String?
+  website        String?
+  description_ar String?  @db.Text
+  description_en String?  @db.Text
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("partners")
+}
+
+enum MembershipKind {
+  COWORKING
+  PROGRAM
+}
+
+model MembershipPlan {
+  id          String         @id @default(cuid())
+  kind        MembershipKind
+  code        String         @unique
+  name_ar     String
+  name_en     String
+  priceSar    Decimal?       @db.Decimal(10, 2)
+  vatIncluded Boolean        @default(false)
+  features_ar String[]       @default([])
+  features_en String[]       @default([])
+  sortOrder   Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@map("membership_plans")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  action      String
+  entity      String
+  entityId    String?
+  meta        Json?
+  createdAt   DateTime @default(now())
+
+  actor User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@map("audit_logs")
+}
+

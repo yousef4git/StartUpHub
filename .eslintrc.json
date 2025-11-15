@@ -1,0 +1,10 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "plugins": ["eslint-plugin-local-rules"],
+  "rules": {
+    "react/no-unescaped-entities": "off",
+    "@next/next/no-img-element": "error",
+    "local-rules/no-raw-hex-colors": "error"
+  }
+}
+

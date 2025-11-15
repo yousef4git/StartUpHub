@@ -1,0 +1,236 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "success": "نجح العملية",
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "view": "عرض",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "search": "بحث",
+    "filter": "تصفية",
+    "clear": "مسح",
+    "close": "إغلاق",
+    "learnMore": "اعرف المزيد",
+    "contactUs": "تواصل معنا",
+    "bookNow": "احجز الآن",
+    "readMore": "اقرأ المزيد",
+    "seeAll": "عرض الكل",
+    "sar": "ريال",
+    "perMonth": "شهرياً",
+    "perHour": "ساعة",
+    "available": "متاح",
+    "rented": "مؤجر",
+    "maintenance": "صيانة"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "memberships": "العضويات",
+    "offices": "المكاتب",
+    "rooms": "القاعات",
+    "events": "الفعاليات",
+    "community": "المجتمع",
+    "partners": "الشركاء",
+    "photos": "معرض الصور",
+    "mazaya": "مزايا",
+    "contact": "تواصل معنا",
+    "admin": "لوحة التحكم",
+    "signIn": "تسجيل الدخول",
+    "signOut": "تسجيل الخروج"
+  },
+  "home": {
+    "hero": {
+      "title": "مجمع الشركات الناشئة",
+      "subtitle": "مساحة عمل مشتركة حديثة لرواد الأعمال والشركات الناشئة",
+      "cta": {
+        "memberships": "استكشف العضويات",
+        "bookTour": "احجز جولة",
+        "viewRooms": "القاعات المتاحة"
+      }
+    },
+    "stats": {
+      "members": "عضو نشط",
+      "events": "فعالية شهرياً",
+      "offices": "مكتب متاح",
+      "partners": "شريك"
+    },
+    "features": {
+      "title": "لماذا StartUpHubRuh؟",
+      "workspace": {
+        "title": "مساحات عمل مرنة",
+        "description": "من المكاتب المشتركة إلى المكاتب الخاصة، اختر ما يناسبك"
+      },
+      "community": {
+        "title": "مجتمع نشط",
+        "description": "تواصل مع رواد أعمال ومستثمرين وخبراء"
+      },
+      "events": {
+        "title": "فعاليات وورش عمل",
+        "description": "فعاليات شهرية لتطوير مهاراتك وتوسيع شبكتك"
+      },
+      "support": {
+        "title": "دعم الأعمال",
+        "description": "استشارات ودعم لمساعدتك على النمو"
+      }
+    }
+  },
+  "memberships": {
+    "title": "العضويات",
+    "subtitle": "اختر الخطة المناسبة لاحتياجاتك",
+    "coworking": {
+      "title": "خطط العمل المشترك",
+      "priceNote": "الأسعار لا تشمل ضريبة القيمة المضافة 15%"
+    },
+    "program": {
+      "title": "برنامج العضويات",
+      "contactForPrice": "تواصل للسعر"
+    },
+    "features": "المزايا",
+    "popular": "الأكثر شعبية"
+  },
+  "offices": {
+    "title": "المكاتب",
+    "subtitle": "استكشف مكاتبنا المتاحة",
+    "counters": {
+      "available": "متاح",
+      "rented": "مؤجر",
+      "total": "الإجمالي"
+    },
+    "filters": {
+      "size": "المساحة",
+      "priceRange": "نطاق السعر",
+      "floor": "الطابق"
+    },
+    "details": {
+      "size": "المساحة",
+      "sqm": "متر مربع",
+      "price": "السعر الشهري",
+      "floor": "الطابق",
+      "amenities": "المرافق",
+      "status": "الحالة"
+    },
+    "lastUpdated": "آخر تحديث"
+  },
+  "rooms": {
+    "title": "قاعات الاجتماعات",
+    "subtitle": "احجز قاعة اجتماعات مجهزة بالكامل",
+    "capacity": "السعة",
+    "people": "شخص",
+    "hourlyRate": "سعر الساعة",
+    "amenities": "المرافق",
+    "viewCalendar": "عرض التقويم",
+    "bookNow": "احجز الآن"
+  },
+  "events": {
+    "title": "الفعاليات",
+    "subtitle": "انضم إلى فعالياتنا القادمة",
+    "upcomingEvents": "الفعاليات القادمة",
+    "pastEvents": "الفعاليات السابقة",
+    "details": {
+      "date": "التاريخ",
+      "time": "الوقت",
+      "location": "المكان",
+      "capacity": "السعة",
+      "spotsLeft": "مقعد متبقي"
+    },
+    "rsvp": {
+      "title": "تسجيل الحضور",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "company": "الشركة (اختياري)",
+      "attendees": "عدد الحضور",
+      "submit": "تأكيد الحضور",
+      "success": "تم تأكيد حضورك بنجاح! ستصلك رسالة تأكيد عبر البريد الإلكتروني.",
+      "error": "حدث خطأ أثناء التسجيل. الرجاء المحاولة مرة أخرى."
+    }
+  },
+  "community": {
+    "title": "المجتمع",
+    "subtitle": "تعرف على الشركات الناشئة في مجمعنا",
+    "companyProfile": {
+      "website": "الموقع الإلكتروني",
+      "visitWebsite": "زيارة الموقع"
+    }
+  },
+  "partners": {
+    "title": "شركاؤنا",
+    "subtitle": "نفخر بشراكاتنا مع منظمات رائدة",
+    "learnMore": "اعرف المزيد"
+  },
+  "mazaya": {
+    "title": "برنامج مزايا",
+    "subtitle": "احصل على خصم 25% على المكاتب الخاصة",
+    "description": "برنامج مزايا يوفر خصومات حصرية لأعضاء StartUpHubRuh. استفد من خصم 25% على جميع المكاتب الخاصة.",
+    "eligibility": {
+      "title": "شروط الاستفادة",
+      "item1": "عضوية نشطة في StartUpHubRuh",
+      "item2": "عقد لمدة 6 أشهر على الأقل",
+      "item3": "تقديم طلب عبر موقع مزايا"
+    },
+    "applyNow": "قدم الآن",
+    "externalWarning": "سيتم تحويلك إلى موقع مزايا الخارجي"
+  },
+  "contact": {
+    "title": "تواصل معنا",
+    "subtitle": "نحن هنا للإجابة على أسئلتك",
+    "form": {
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "الرسالة",
+      "submit": "إرسال",
+      "success": "شكراً لتواصلك معنا! سنرد عليك قريباً.",
+      "error": "حدث خطأ. الرجاء المحاولة مرة أخرى."
+    },
+    "info": {
+      "address": "العنوان",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "hours": "ساعات العمل",
+      "hoursValue": "الأحد - الخميس: 9:00 ص - 5:00 م"
+    },
+    "viewMap": "عرض على الخريطة"
+  },
+  "footer": {
+    "about": "عن StartUpHubRuh",
+    "aboutText": "",
+    "quickLinks": "روابط سريعة",
+    "followUs": "تابعنا",
+    "copyright": "© {year} StartUpHubRuh. جميع الحقوق محفوظة.",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام"
+  },
+  "externalLink": {
+    "title": "رابط خارجي",
+    "description": "أنت على وشك مغادرة موقع StartUpHubRuh والانتقال إلى موقع خارجي:",
+    "warning": "نحن لسنا مسؤولين عن محتوى أو سياسات الخصوصية الخاصة بالمواقع الخارجية.",
+    "continue": "متابعة إلى الموقع الخارجي",
+    "cancel": "البقاء هنا"
+  },
+  "admin": {
+    "dashboard": "لوحة التحكم",
+    "offices": "المكاتب",
+    "contracts": "العقود",
+    "rooms": "القاعات",
+    "events": "الفعاليات",
+    "reports": "التقارير",
+    "settings": "الإعدادات",
+    "kpis": {
+      "totalOffices": "إجمالي المكاتب",
+      "availableOffices": "المكاتب المتاحة",
+      "activeContracts": "العقود النشطة",
+      "upcomingEvents": "الفعاليات القادمة"
+    },
+    "sync": {
+      "title": "مزامنة ERB",
+      "description": "مزامنة البيانات من نظام إدارة العقارات",
+      "syncNow": "مزامنة الآن",
+      "lastSync": "آخر مزامنة"
+    }
+  }
+}
+

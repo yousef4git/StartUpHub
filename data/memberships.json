@@ -1,0 +1,161 @@
+{
+  "coworking": [
+    {
+      "code": "HOT",
+      "name_ar": "مكتب حر (Hot Desk)",
+      "name_en": "Hot Desk",
+      "kind": "COWORKING",
+      "priceSar": 1015,
+      "startingFrom": false,
+      "vatIncluded": false,
+      "billingPeriod": "monthly",
+      "access": null,
+      "requiresCommercialRegistration": false,
+      "features": [
+        { "key": "DEDICATED_DESK", "value": false }
+      ],
+      "isActive": true,
+      "description_ar": "مساحة عمل مشتركة مرنة بدون مكتب مخصص",
+      "description_en": "Flexible shared workspace without a dedicated desk"
+    },
+    {
+      "code": "DEDICATED",
+      "name_ar": "مكتب مخصص (Dedicated Desk)",
+      "name_en": "Dedicated Desk",
+      "kind": "COWORKING",
+      "priceSar": 1999,
+      "startingFrom": false,
+      "vatIncluded": false,
+      "billingPeriod": "monthly",
+      "access": null,
+      "requiresCommercialRegistration": true,
+      "features": [
+        { "key": "DEDICATED_DESK", "value": true }
+      ],
+      "isActive": true,
+      "description_ar": "مكتب مخصص لك في مساحة العمل المشتركة",
+      "description_en": "Your own dedicated desk in the shared workspace"
+    },
+    {
+      "code": "PRIVATE",
+      "name_ar": "مكتب مغلق (Private Office)",
+      "name_en": "Private Office",
+      "kind": "COWORKING",
+      "priceSar": 3870,
+      "startingFrom": false,
+      "vatIncluded": false,
+      "billingPeriod": "monthly",
+      "access": null,
+      "requiresCommercialRegistration": true,
+      "features": [
+        { "key": "PRIVATE_OFFICE", "value": true }
+      ],
+      "isActive": true,
+      "description_ar": "مكتب مغلق خاص لك ولفريقك",
+      "description_en": "Private enclosed office for you and your team"
+    }
+  ],
+  "program": [
+    {
+      "code": "VIRTUAL",
+      "name_ar": "العضوية الافتراضية",
+      "name_en": "Virtual Membership",
+      "kind": "PROGRAM",
+      "priceSar": 475,
+      "startingFrom": true,
+      "vatIncluded": false,
+      "billingPeriod": "monthly",
+      "access": { "type": "EXTENDED", "start": "08:00", "end": "23:00" },
+      "requiresCommercialRegistration": false,
+      "features": [
+        { "key": "MEETING_ROOM_HOURS", "value": 4 }
+      ],
+      "isActive": true,
+      "description_ar": "استفد من مزايا المجتمع وقاعات الاجتماعات بدون مكتب",
+      "description_en": "Access community benefits and meeting rooms without an office"
+    },
+    {
+      "code": "PIONEERS",
+      "name_ar": "عضوية الرواد",
+      "name_en": "Pioneers Membership",
+      "kind": "PROGRAM",
+      "priceSar": 1015,
+      "startingFrom": true,
+      "vatIncluded": false,
+      "billingPeriod": "monthly",
+      "access": { "type": "BUSINESS_HOURS", "start": "09:00", "end": "17:00" },
+      "requiresCommercialRegistration": true,
+      "features": [
+        { "key": "MEETING_ROOM_HOURS", "value": 4 },
+        { "key": "BRAINSTORM_HOURS", "value": 4 }
+      ],
+      "isActive": true,
+      "description_ar": "انضم لمجتمع الرواد واستفد من مساحات العمل خلال ساعات العمل",
+      "description_en": "Join the pioneers community with workspace access during business hours"
+    },
+    {
+      "code": "PIONEERS_PLUS",
+      "name_ar": "عضوية الرواد+",
+      "name_en": "Pioneers+ Membership",
+      "kind": "PROGRAM",
+      "priceSar": 1999,
+      "startingFrom": true,
+      "vatIncluded": false,
+      "billingPeriod": "monthly",
+      "access": { "type": "TWENTY_FOUR_SEVEN" },
+      "requiresCommercialRegistration": true,
+      "features": [
+        { "key": "MEETING_ROOM_HOURS", "value": 8 },
+        { "key": "BRAINSTORM_HOURS", "value": 6 }
+      ],
+      "isActive": true,
+      "description_ar": "وصول على مدار الساعة مع حصص إضافية للقاعات",
+      "description_en": "24/7 access with additional meeting room hours"
+    },
+    {
+      "code": "VIP",
+      "name_ar": "عضوية VIP",
+      "name_en": "VIP Membership",
+      "kind": "PROGRAM",
+      "priceSar": 4300,
+      "startingFrom": true,
+      "vatIncluded": false,
+      "billingPeriod": "monthly",
+      "access": { "type": "TWENTY_FOUR_SEVEN" },
+      "requiresCommercialRegistration": true,
+      "features": [
+        { "key": "MEETING_ROOM_HOURS", "value": 16 },
+        { "key": "BRAINSTORM_HOURS", "value": 10 },
+        { "key": "PRIVATE_OFFICE", "value": true },
+        { "key": "EVENT_INVITES", "value": true },
+        { "key": "SOCIAL_PROMO", "value": true }
+      ],
+      "isActive": true,
+      "description_ar": "عضوية مميزة مع مكتب خاص ومزايا حصرية",
+      "description_en": "Premium membership with private office and exclusive benefits"
+    },
+    {
+      "code": "VIP_PLUS",
+      "name_ar": "عضوية +VIP",
+      "name_en": "VIP+ Membership",
+      "kind": "PROGRAM",
+      "priceSar": 8500,
+      "startingFrom": true,
+      "vatIncluded": false,
+      "billingPeriod": "monthly",
+      "access": { "type": "TWENTY_FOUR_SEVEN" },
+      "requiresCommercialRegistration": true,
+      "features": [
+        { "key": "MEETING_ROOM_HOURS", "value": 20 },
+        { "key": "BRAINSTORM_HOURS", "value": 16 },
+        { "key": "DEDICATED_DESK", "value": true },
+        { "key": "EVENT_INVITES", "value": true },
+        { "key": "SOCIAL_PROMO", "value": true }
+      ],
+      "isActive": true,
+      "description_ar": "أعلى مستوى من العضوية مع مكتب مزدوج/رباعي ومزايا شاملة",
+      "description_en": "Highest tier membership with team desk and comprehensive benefits"
+    }
+  ]
+}
+

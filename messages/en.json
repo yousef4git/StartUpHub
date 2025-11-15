@@ -1,0 +1,236 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "close": "Close",
+    "learnMore": "Learn More",
+    "contactUs": "Contact Us",
+    "bookNow": "Book Now",
+    "readMore": "Read More",
+    "seeAll": "See All",
+    "sar": "SAR",
+    "perMonth": "per month",
+    "perHour": "per hour",
+    "available": "Available",
+    "rented": "Rented",
+    "maintenance": "Maintenance"
+  },
+  "nav": {
+    "home": "Home",
+    "memberships": "Memberships",
+    "offices": "Offices",
+    "rooms": "Rooms",
+    "events": "Events",
+    "community": "Community",
+    "partners": "Partners",
+    "photos": "Photo Gallery",
+    "mazaya": "Mazaya",
+    "contact": "Contact",
+    "admin": "Dashboard",
+    "signIn": "Sign In",
+    "signOut": "Sign Out"
+  },
+  "home": {
+    "hero": {
+      "title": "StartUp Hub Riyadh",
+      "subtitle": "A coworking space for entrepreneurs and startups",
+      "cta": {
+        "memberships": "Explore Memberships",
+        "bookTour": "Book a Tour",
+        "viewRooms": "Available Rooms"
+      }
+    },
+    "stats": {
+      "members": "Active Members",
+      "events": "Events Monthly",
+      "offices": "Available Offices",
+      "partners": "Partners"
+    },
+    "features": {
+      "title": "Why StartUpHubRuh?",
+      "workspace": {
+        "title": "Flexible Workspaces",
+        "description": "From hot desks to private offices, choose what suits you"
+      },
+      "community": {
+        "title": "Active Community",
+        "description": "Network with entrepreneurs, investors, and experts"
+      },
+      "events": {
+        "title": "Events & Workshops",
+        "description": "Monthly events to develop your skills and expand your network"
+      },
+      "support": {
+        "title": "Business Support",
+        "description": "Consulting and support to help you grow"
+      }
+    }
+  },
+  "memberships": {
+    "title": "Memberships",
+    "subtitle": "Choose the plan that fits your needs",
+    "coworking": {
+      "title": "Coworking Plans",
+      "priceNote": "Prices do not include 15% VAT"
+    },
+    "program": {
+      "title": "Program Memberships",
+      "contactForPrice": "Contact for Pricing"
+    },
+    "features": "Features",
+    "popular": "Most Popular"
+  },
+  "offices": {
+    "title": "Offices",
+    "subtitle": "Explore our available offices",
+    "counters": {
+      "available": "Available",
+      "rented": "Rented",
+      "total": "Total"
+    },
+    "filters": {
+      "size": "Size",
+      "priceRange": "Price Range",
+      "floor": "Floor"
+    },
+    "details": {
+      "size": "Size",
+      "sqm": "sqm",
+      "price": "Monthly Price",
+      "floor": "Floor",
+      "amenities": "Amenities",
+      "status": "Status"
+    },
+    "lastUpdated": "Last updated"
+  },
+  "rooms": {
+    "title": "Meeting Rooms",
+    "subtitle": "Book a fully equipped meeting room",
+    "capacity": "Capacity",
+    "people": "people",
+    "hourlyRate": "Hourly Rate",
+    "amenities": "Amenities",
+    "viewCalendar": "View Calendar",
+    "bookNow": "Book Now"
+  },
+  "events": {
+    "title": "Events",
+    "subtitle": "Join our upcoming events",
+    "upcomingEvents": "Upcoming Events",
+    "pastEvents": "Past Events",
+    "details": {
+      "date": "Date",
+      "time": "Time",
+      "location": "Location",
+      "capacity": "Capacity",
+      "spotsLeft": "spots left"
+    },
+    "rsvp": {
+      "title": "RSVP",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company (optional)",
+      "attendees": "Number of Attendees",
+      "submit": "Confirm Attendance",
+      "success": "Your attendance has been confirmed! You'll receive a confirmation email.",
+      "error": "An error occurred during registration. Please try again."
+    }
+  },
+  "community": {
+    "title": "Community",
+    "subtitle": "Meet the startups in our hub",
+    "companyProfile": {
+      "website": "Website",
+      "visitWebsite": "Visit Website"
+    }
+  },
+  "partners": {
+    "title": "Our Partners",
+    "subtitle": "We're proud to partner with leading organizations",
+    "learnMore": "Learn More"
+  },
+  "mazaya": {
+    "title": "Mazaya Program",
+    "subtitle": "Get 25% off on private offices",
+    "description": "The Mazaya program provides exclusive discounts for StartUpHubRuh members. Get 25% off all private offices.",
+    "eligibility": {
+      "title": "Eligibility Requirements",
+      "item1": "Active StartUpHubRuh membership",
+      "item2": "Contract for at least 6 months",
+      "item3": "Apply through Mazaya website"
+    },
+    "applyNow": "Apply Now",
+    "externalWarning": "You will be redirected to the external Mazaya website"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We're here to answer your questions",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send",
+      "success": "Thank you for contacting us! We'll respond soon.",
+      "error": "An error occurred. Please try again."
+    },
+    "info": {
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "hours": "Business Hours",
+      "hoursValue": "Sunday - Thursday: 9:00 AM - 5:00 PM"
+    },
+    "viewMap": "View on Map"
+  },
+  "footer": {
+    "about": "About StartUpHubRuh",
+    "aboutText": "The leading entrepreneurship hub in Riyadh, providing an ideal environment for startup growth.",
+    "quickLinks": "Quick Links",
+    "followUs": "Follow Us",
+    "copyright": "© {year} StartUpHubRuh. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  },
+  "externalLink": {
+    "title": "External Link",
+    "description": "You are about to leave StartUpHubRuh and navigate to an external website:",
+    "warning": "We are not responsible for the content or privacy policies of external websites.",
+    "continue": "Continue to External Site",
+    "cancel": "Stay Here"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "offices": "Offices",
+    "contracts": "Contracts",
+    "rooms": "Rooms",
+    "events": "Events",
+    "reports": "Reports",
+    "settings": "Settings",
+    "kpis": {
+      "totalOffices": "Total Offices",
+      "availableOffices": "Available Offices",
+      "activeContracts": "Active Contracts",
+      "upcomingEvents": "Upcoming Events"
+    },
+    "sync": {
+      "title": "ERB Sync",
+      "description": "Synchronize data from property management system",
+      "syncNow": "Sync Now",
+      "lastSync": "Last sync"
+    }
+  }
+}
+
