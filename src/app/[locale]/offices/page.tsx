@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { Home, MapPin, Ruler, Sparkles, Check } from 'lucide-react';
+import { Home, MapPin, Ruler, Sparkles, Check, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
