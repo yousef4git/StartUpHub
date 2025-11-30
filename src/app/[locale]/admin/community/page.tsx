@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Users, Plus, ArrowLeft, Trash2, Handshake, Pencil } from 'lucide-react';
+import { Users, Plus, ArrowLeft, Trash2, Handshake, Pencil, Megaphone, Eye, EyeOff, Image } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -26,6 +26,11 @@ export default function AdminCommunityPage({ params }: { params: { locale: strin
   const [editingCompany, setEditingCompany] = useState<any | null>(null);
   const [editingPartner, setEditingPartner] = useState<any | null>(null);
 
+  // Marketing slides state
+  const [marketingSlides, setMarketingSlides] = useState<any[]>([]);
+  const [editingSlide, setEditingSlide] = useState<any | null>(null);
+  const [slideImage, setSlideImage] = useState<File[]>([]);
+
   useEffect(() => {
     const userStr = sessionStorage.getItem('user');
     if (!userStr) {
@@ -43,8 +48,286 @@ export default function AdminCommunityPage({ params }: { params: { locale: strin
         companiesApi.getAll(),
         partnersApi.getAll(),
       ]);
-      setCompanies(companiesData || []);
-      setPartners(partnersData || []);
+
+      // Load marketing slides
+      const slidesResponse = await fetch('/api/marketing-slides');
+      const slidesData = slidesResponse.ok ? await slidesResponse.json() : { marketingSlides: [] };
+      setMarketingSlides(slidesData.marketingSlides || []);
+
+      if (companiesData && companiesData.length > 0) {
+        setCompanies(companiesData);
+      } else {
+        // Sample companies for testing - مجموعة متنوعة من الشركات الناشئة السعودية
+        setCompanies([
+          {
+            id: 'sample-company-1',
+            name: 'TechFlow Solutions',
+            oneLiner_ar: 'حلول تقنية مالية مبتكرة للشركات الصغيرة والمتوسطة',
+            oneLiner_en: 'Innovative FinTech solutions for SMEs',
+            website: 'https://www.techflow.com',
+            logoUrl: '/images/companies/techflow.png',
+            industry: 'FinTech',
+            stage: 'Growth',
+            employeeCount: 25,
+            location: 'الرياض',
+            foundedYear: 2022,
+            founders: [
+              { name: 'أحمد السعدون', title: 'المؤسس والرئيس التنفيذي', linkedin: 'https://linkedin.com/in/ahmed-alsaud' },
+              { name: 'سارة القحطاني', title: 'مدير التكنولوجيا', linkedin: 'https://linkedin.com/in/sara-alqahtani' }
+            ],
+            achievements: [
+              'جائزة أفضل شركة ناشئة تقنية 2024',
+              'استثمار بقيمة 5 مليون ريال',
+              'شراكة مع بنك الرياض'
+            ],
+            lookingFor: ['مستثمرين', 'شركاء تقنيين', 'عملاء مؤسسيين'],
+            images: ['/images/companies/techflow-1.jpg', '/images/companies/techflow-2.jpg'],
+          },
+          {
+            id: 'sample-company-2',
+            name: 'GreenTech Solutions',
+            oneLiner_ar: 'حلول تقنية مستدامة وطاقة متجددة للمستقبل الأخضر',
+            oneLiner_en: 'Sustainable technology solutions and renewable energy for a green future',
+            website: 'https://www.greentech.com',
+            logoUrl: '/images/companies/greentech.png',
+            industry: 'CleanTech',
+            stage: 'Scale-up',
+            employeeCount: 40,
+            location: 'جدة',
+            foundedYear: 2021,
+            founders: [
+              { name: 'فاطمة الزهراني', title: 'المؤسس والرئيس التنفيذي', linkedin: 'https://linkedin.com/in/fatma-alzahrani' }
+            ],
+            achievements: [
+              'شهادة الابتكار البيئي من وزارة البيئة',
+              'جائزة الاستدامة السعودية 2023',
+              'تصدير للأسواق الأوروبية'
+            ],
+            lookingFor: ['تمويل إضافي', 'شراكات دولية', 'خبراء تقنيين'],
+            images: ['/images/companies/greentech-1.jpg'],
+          },
+          {
+            id: 'sample-company-3',
+            name: 'EduTech Platform',
+            oneLiner_ar: 'منصة تعليمية تفاعلية تجمع بين التعليم والتكنولوجيا',
+            oneLiner_en: 'Interactive educational platform combining education and technology',
+            website: 'https://www.edutech.com',
+            logoUrl: '/images/companies/edutech.png',
+            industry: 'EdTech',
+            stage: 'Growth',
+            employeeCount: 15,
+            location: 'الرياض',
+            foundedYear: 2023,
+            founders: [
+              { name: 'د. محمد الرفاعي', title: 'المؤسس والمدير الأكاديمي', linkedin: 'https://linkedin.com/in/dr-mohammed-alrefai' },
+              { name: 'لينا المالكي', title: 'مدير التطوير', linkedin: 'https://linkedin.com/in/lina-almalki' }
+            ],
+            achievements: [
+              'أكثر من 10,000 طالب مسجل',
+              'شراكة مع وزارة التعليم',
+              'جائزة الابتكار التعليمي 2024'
+            ],
+            lookingFor: ['مستثمرين تعليميين', 'محتوى تعليمي', 'توسع جغرافي'],
+            images: ['/images/companies/edutech-1.jpg', '/images/companies/edutech-2.jpg'],
+          },
+          {
+            id: 'sample-company-4',
+            name: 'AgriSmart Solutions',
+            oneLiner_ar: 'حلول زراعية ذكية باستخدام الذكاء الاصطناعي لتحسين الإنتاجية',
+            oneLiner_en: 'Smart agricultural solutions using AI to improve productivity',
+            website: 'https://www.agrisolutions.com',
+            logoUrl: '/images/companies/agrisolutions.png',
+            industry: 'AgTech',
+            stage: 'Early',
+            employeeCount: 8,
+            location: 'الدمام',
+            foundedYear: 2024,
+            founders: [
+              { name: 'خالد العتيبي', title: 'المؤسس والمهندس الزراعي', linkedin: 'https://linkedin.com/in/khalid-alotaibi' }
+            ],
+            achievements: [
+              'حل مشكلة نقص المياه في الزراعة',
+              'تجربة ناجحة في 50 مزرعة',
+              'دعم من صندوق التنمية الزراعية'
+            ],
+            lookingFor: ['تمويل بذور', 'خبراء ذكاء اصطناعي', 'مزارع تجريبية'],
+            images: ['/images/companies/agrisolutions-1.jpg'],
+          },
+          {
+            id: 'sample-company-5',
+            name: 'HealthTech Care',
+            oneLiner_ar: 'تطبيق صحي متطور لإدارة الرعاية الصحية والتواصل مع الأطباء',
+            oneLiner_en: 'Advanced health app for managing healthcare and doctor communication',
+            website: 'https://www.healthtech.com',
+            logoUrl: '/images/companies/healthtech.png',
+            industry: 'HealthTech',
+            stage: 'Growth',
+            employeeCount: 20,
+            location: 'الرياض',
+            foundedYear: 2022,
+            founders: [
+              { name: 'د. سارة الخالدي', title: 'المؤسس والطبيب', linkedin: 'https://linkedin.com/in/dr-sara-alkhaldi' }
+            ],
+            achievements: [
+              'أكثر من 50,000 مستخدم نشط',
+              'اعتماد من الهيئة السعودية للبيانات',
+              'جوائز الابتكار الصحي 2023'
+            ],
+            lookingFor: ['شراكات طبية', 'توسع إقليمي', 'خبراء أمن بيانات'],
+            images: ['/images/companies/healthtech-1.jpg', '/images/companies/healthtech-2.jpg'],
+          },
+          {
+            id: 'sample-company-6',
+            name: 'Smart Logistics',
+            oneLiner_ar: 'منصة لوجستية ذكية توفر تتبعاً فورياً وتحسيناً لسلسلة التوريد',
+            oneLiner_en: 'Smart logistics platform providing real-time tracking and supply chain optimization',
+            website: 'https://www.smartlogistics.com',
+            logoUrl: '/images/companies/smartlogistics.png',
+            industry: 'Logistics',
+            stage: 'Scale-up',
+            employeeCount: 35,
+            location: 'جدة',
+            foundedYear: 2021,
+            founders: [
+              { name: 'عمر السالم', title: 'المؤسس والمدير التنفيذي', linkedin: 'https://linkedin.com/in/omar-alsalam' },
+              { name: 'نورا الشمري', title: 'مدير العمليات', linkedin: 'https://linkedin.com/in/nora-alshamri' }
+            ],
+            achievements: [
+              'تغطية 80% من السوق المحلي',
+              'توفير 30% في تكاليف الشحن',
+              'شراكة مع أرامكو'
+            ],
+            lookingFor: ['استثمار سلسلة B', 'تكنولوجيا متقدمة', 'توسع دولي'],
+            images: ['/images/companies/smartlogistics-1.jpg'],
+          },
+          {
+            id: 'sample-company-7',
+            name: 'Digital Minds',
+            oneLiner_ar: 'وكالة تسويق رقمي متخصصة في التجارة الإلكترونية والتطبيقات',
+            oneLiner_en: 'Digital marketing agency specializing in e-commerce and mobile applications',
+            website: 'https://www.digitalminds.com',
+            logoUrl: '/images/companies/digitalminds.png',
+            industry: 'Marketing',
+            stage: 'Growth',
+            employeeCount: 12,
+            location: 'الرياض',
+            foundedYear: 2023,
+            founders: [
+              { name: 'محمد العلي', title: 'المؤسس والمبدع', linkedin: 'https://linkedin.com/in/mohammed-alali' }
+            ],
+            achievements: [
+              'أكثر من 200 عميل ناجح',
+              'نمو 300% في السنة الأولى',
+              'جوائز التسويق الرقمي 2024'
+            ],
+            lookingFor: ['مواهب تسويقية', 'عملاء مؤسسيون', 'شراكات تقنية'],
+            images: ['/images/companies/digitalminds-1.jpg'],
+          },
+          {
+            id: 'sample-company-8',
+            name: 'Innovation Hub',
+            oneLiner_ar: 'مركز ابتكار يدعم رواد الأعمال الشباب من خلال برامج تسريع شاملة',
+            oneLiner_en: 'Innovation center supporting young entrepreneurs through comprehensive acceleration programs',
+            website: 'https://www.innovationhub.com',
+            logoUrl: '/images/companies/innovationhub.png',
+            industry: 'Accelerator',
+            stage: 'Growth',
+            employeeCount: 18,
+            location: 'الرياض',
+            foundedYear: 2022,
+            founders: [
+              { name: 'ريم الخالدي', title: 'المؤسس والمدير التنفيذي', linkedin: 'https://linkedin.com/in/reem-alkhaldi' }
+            ],
+            achievements: [
+              'تسريع أكثر من 100 شركة ناشئة',
+              'معدل نجاح 75% في الشركات',
+              'شراكة مع جامعة الملك سعود'
+            ],
+            lookingFor: ['مستثمرين', 'شركاء تعليميين', 'مدربين متخصصين'],
+            images: ['/images/companies/innovationhub-1.jpg', '/images/companies/innovationhub-2.jpg'],
+          },
+        ]);
+      }
+
+      if (partnersData && partnersData.length > 0) {
+        setPartners(partnersData);
+      } else {
+        // Sample partners for testing - شراكات متنوعة مع الجهات المختلفة
+        setPartners([
+          {
+            id: 'sample-partner-1',
+            name: 'بنك الرياض',
+            type: 'FINANCIAL',
+            description_ar: 'بنك رائد في تقديم الخدمات المصرفية والتمويل للشركات الناشئة',
+            description_en: 'Leading bank providing banking services and financing for startups',
+            logoUrl: '/images/partners/riyadh-bank.png',
+            website: 'https://www.riyadbank.com',
+            contactPerson: 'أحمد الدوسري',
+            contactEmail: 'ahmed@riyadbank.com',
+            partnershipType: 'FINANCIAL_SUPPORT',
+          },
+          {
+            id: 'sample-partner-2',
+            name: 'جامعة الملك سعود',
+            type: 'EDUCATIONAL',
+            description_ar: 'جامعة رائدة توفر برامج تدريبية وأبحاث للشركات الناشئة',
+            description_en: 'Leading university providing training programs and research for startups',
+            logoUrl: '/images/partners/ksu.png',
+            website: 'https://www.ksu.edu.sa',
+            contactPerson: 'د. فاطمة الزهراني',
+            contactEmail: 'fatima@ksu.edu.sa',
+            partnershipType: 'EDUCATION_COLLABORATION',
+          },
+          {
+            id: 'sample-partner-3',
+            name: 'أرامكو السعودية',
+            type: 'CORPORATE',
+            description_ar: 'شركة الطاقة الرائدة تدعم الابتكار والتكنولوجيا في المملكة',
+            description_en: 'Leading energy company supporting innovation and technology in the Kingdom',
+            logoUrl: '/images/partners/aramco.png',
+            website: 'https://www.aramco.com',
+            contactPerson: 'سعد العتيبي',
+            contactEmail: 'saad@aramco.com',
+            partnershipType: 'TECHNOLOGY_PARTNERSHIP',
+          },
+          {
+            id: 'sample-partner-4',
+            name: 'هيئة تنمية الصادرات',
+            type: 'GOVERNMENT',
+            description_ar: 'هيئة حكومية تدعم الشركات الناشئة في التصدير والتوسع الدولي',
+            description_en: 'Government agency supporting startups in exports and international expansion',
+            logoUrl: '/images/partners/export-council.png',
+            website: 'https://www.export.gov.sa',
+            contactPerson: 'خالد المنصور',
+            contactEmail: 'khalid@export.gov.sa',
+            partnershipType: 'EXPORT_SUPPORT',
+          },
+          {
+            id: 'sample-partner-5',
+            name: 'مبادرة مستقبل الاستثمار',
+            type: 'INVESTMENT',
+            description_ar: 'منصة استثمارية عالمية تدعم الابتكار والتكنولوجيا في الشرق الأوسط',
+            description_en: 'Global investment platform supporting innovation and technology in the Middle East',
+            logoUrl: '/images/partners/misk.png',
+            website: 'https://www.misk.org.sa',
+            contactPerson: 'لينا المالكي',
+            contactEmail: 'lina@misk.org.sa',
+            partnershipType: 'INVESTMENT_FUNDING',
+          },
+          {
+            id: 'sample-partner-6',
+            name: 'غرفة التجارة والصناعة',
+            type: 'BUSINESS',
+            description_ar: 'غرفة رائدة توفر الدعم والاستشارات للشركات الناشئة والمتنامية',
+            description_en: 'Leading chamber providing support and consulting for startups and growing businesses',
+            logoUrl: '/images/partners/chamber.png',
+            website: 'https://www.chamber.org.sa',
+            contactPerson: 'عمر السالم',
+            contactEmail: 'omar@chamber.org.sa',
+            partnershipType: 'BUSINESS_SUPPORT',
+          },
+        ]);
+      }
     } catch (error) {
       console.error('Error loading data:', error);
     }
@@ -264,6 +547,167 @@ export default function AdminCommunityPage({ params }: { params: { locale: strin
     }
   };
 
+  // Marketing Slides handlers
+  const handleSlideSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setMessage(null);
+
+    const formData = new FormData(e.currentTarget);
+
+    const slideData = {
+      type: formData.get('type') as string,
+      title_ar: formData.get('title_ar') as string,
+      title_en: formData.get('title_en') as string,
+      description_ar: formData.get('description_ar') as string || undefined,
+      description_en: formData.get('description_en') as string || undefined,
+      linkUrl: formData.get('linkUrl') as string || undefined,
+      sortOrder: parseInt(formData.get('sortOrder') as string) || 0,
+      isActive: formData.get('isActive') === 'on',
+    };
+
+    try {
+      const response = await fetch('/api/marketing-slides', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(slideData),
+      });
+
+      if (response.ok) {
+        setMessage({
+          type: 'success',
+          text: locale === 'ar' ? 'تم إضافة الشريحة التسويقية بنجاح! ✅' : 'Marketing slide added successfully! ✅'
+        });
+        (e.target as HTMLFormElement).reset();
+        setSlideImage([]);
+        await loadData();
+      } else {
+        throw new Error('Failed to create slide');
+      }
+    } catch (error: any) {
+      console.error('Error creating slide:', error);
+      setMessage({
+        type: 'error',
+        text: locale === 'ar'
+          ? `حدث خطأ: ${error.message}`
+          : `Error: ${error.message}`
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleEditSlide = (slide: any) => {
+    setEditingSlide(slide);
+    setSlideImage([]);
+    setMessage(null);
+  };
+
+  const handleUpdateSlide = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!editingSlide) return;
+
+    setIsSubmitting(true);
+    setMessage(null);
+
+    const formData = new FormData(e.currentTarget);
+
+    const updates = {
+      type: formData.get('type') as string,
+      title_ar: formData.get('title_ar') as string,
+      title_en: formData.get('title_en') as string,
+      description_ar: formData.get('description_ar') as string || undefined,
+      description_en: formData.get('description_en') as string || undefined,
+      linkUrl: formData.get('linkUrl') as string || undefined,
+      sortOrder: parseInt(formData.get('sortOrder') as string) || 0,
+      isActive: formData.get('isActive') === 'on',
+    };
+
+    try {
+      const response = await fetch(`/api/marketing-slides/${editingSlide.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates),
+      });
+
+      if (response.ok) {
+        setMessage({
+          type: 'success',
+          text: locale === 'ar' ? 'تم تحديث الشريحة التسويقية بنجاح! ✅' : 'Marketing slide updated successfully! ✅'
+        });
+        setEditingSlide(null);
+        setSlideImage([]);
+        await loadData();
+      } else {
+        throw new Error('Failed to update slide');
+      }
+    } catch (error: any) {
+      console.error('Error updating slide:', error);
+      setMessage({
+        type: 'error',
+        text: locale === 'ar'
+          ? `حدث خطأ: ${error.message}`
+          : `Error: ${error.message}`
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDeleteSlide = async (id: string) => {
+    if (!confirm(locale === 'ar' ? 'هل تريد حذف هذه الشريحة التسويقية؟' : 'Delete this marketing slide?')) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/marketing-slides/${id}`, {
+        method: 'DELETE',
+      });
+
+      if (response.ok) {
+        setMessage({
+          type: 'success',
+          text: locale === 'ar' ? 'تم حذف الشريحة التسويقية بنجاح!' : 'Marketing slide deleted successfully!'
+        });
+        await loadData();
+      } else {
+        throw new Error('Failed to delete slide');
+      }
+    } catch (error: any) {
+      console.error('Error deleting slide:', error);
+      setMessage({
+        type: 'error',
+        text: locale === 'ar' ? 'فشل حذف الشريحة التسويقية' : 'Failed to delete marketing slide'
+      });
+    }
+  };
+
+  const toggleSlideStatus = async (id: string, isActive: boolean) => {
+    try {
+      const response = await fetch(`/api/marketing-slides/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isActive }),
+      });
+
+      if (response.ok) {
+        await loadData();
+        setMessage({
+          type: 'success',
+          text: locale === 'ar' ? 'تم تحديث حالة الشريحة التسويقية بنجاح!' : 'Marketing slide status updated successfully!'
+        });
+      } else {
+        throw new Error('Failed to update slide status');
+      }
+    } catch (error) {
+      console.error('Error updating slide status:', error);
+      setMessage({
+        type: 'error',
+        text: locale === 'ar' ? 'فشل تحديث حالة الشريحة التسويقية' : 'Failed to update marketing slide status'
+      });
+    }
+  };
+
   if (!user) {
     return <div className="flex items-center justify-center min-h-[calc(100vh-8rem)]">
       <p className="text-muted-foreground">{locale === 'ar' ? 'جاري التحميل...' : 'Loading...'}</p>
@@ -290,9 +734,10 @@ export default function AdminCommunityPage({ params }: { params: { locale: strin
       </div>
 
       <Tabs defaultValue="companies" className="w-full">
-        <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
+        <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3">
           <TabsTrigger value="companies">{locale === 'ar' ? 'الشركات' : 'Companies'}</TabsTrigger>
           <TabsTrigger value="partners">{locale === 'ar' ? 'الشركاء' : 'Partners'}</TabsTrigger>
+          <TabsTrigger value="slides">{locale === 'ar' ? 'الشرائح التسويقية' : 'Marketing Slides'}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="companies" className="mt-6">
