@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Calendar, Users, Briefcase, Plus, Settings, Home } from 'lucide-react';
+import { Calendar, Users, Briefcase, Plus, Settings, Home, Percent, Info } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 export default function AdminDashboard({ params }: { params: { locale: string } }) {
   const { locale } = params;
@@ -97,6 +98,14 @@ export default function AdminDashboard({ params }: { params: { locale: string } 
       color: 'text-green-600',
       bgColor: 'bg-green-100 dark:bg-green-900/30',
     },
+    {
+      title: locale === 'ar' ? 'إدارة الخصومات' : 'Manage Discounts',
+      description: locale === 'ar' ? 'إنشاء وإدارة أكواد الخصم' : 'Create and manage discount codes',
+      href: `/${locale}/admin/discounts`,
+      icon: Percent,
+      color: 'text-pink-600',
+      bgColor: 'bg-pink-100 dark:bg-pink-900/30',
+    },
   ];
 
   return (
@@ -111,6 +120,16 @@ export default function AdminDashboard({ params }: { params: { locale: string } 
             : `Welcome ${user.name || 'Admin'} - System overview`}
         </p>
       </div>
+
+      {/* Development Notice */}
+      <Alert className="border-blue-200 bg-blue-50 dark:bg-blue-950/30 dark:border-blue-800">
+        <Info className="h-4 w-4 text-blue-600" />
+        <AlertDescription className="text-blue-800 dark:text-blue-200">
+          {locale === 'ar'
+            ? '🔄 البيانات المعروضة حالياً محلية لأغراض التطوير والاختبار. في المرحلة القادمة سيتم ربط النظام مع قاعدة بيانات Oracle ERP للحصول على البيانات الفعلية.'
+            : '🔄 The displayed data is currently local for development and testing purposes. In the next phase, the system will be integrated with Oracle ERP database to fetch real-time data.'}
+        </AlertDescription>
+      </Alert>
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

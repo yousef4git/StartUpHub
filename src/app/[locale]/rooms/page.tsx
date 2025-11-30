@@ -2,20 +2,15 @@ import { getTranslations } from 'next-intl/server';
 import { Users, Clock, Sparkles, Check, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { prisma } from '@/lib/prisma';
 import { formatPrice } from '@/lib/utils';
 import { ExternalLinkButton } from '@/components/external-link-warning';
+import roomsData from '@/../data/rooms.json';
 
 export const revalidate = 3600;
 
 async function getRooms() {
-  // TODO: Re-enable database once connection is stable
-  return [];
-  
-  // return prisma.room.findMany({
-  //   where: { isPublic: true },
-  //   orderBy: { capacity: 'asc' },
-  // });
+  // Using mock data for demonstration
+  return roomsData;
 }
 
 export default async function RoomsPage({ params }: { params: { locale: string } }) {
@@ -27,7 +22,7 @@ export default async function RoomsPage({ params }: { params: { locale: string }
   return (
     <div className="flex flex-col gap-16">
       {/* Hero Section with Soft Blue Gradient Background */}
-      <section className="relative overflow-hidden py-24 md:py-36 -mt-6" style={{background: 'linear-gradient(135deg, #E0F2FE 0%, #B3E5FC 30%, #81D4FA 60%, #4FC3F7 100%)'}}>
+      <section className="relative overflow-hidden py-24 md:py-36 pt-20 md:pt-24 bg-gradient-hero-soft">
         <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:40px_40px]" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/30" />
 
@@ -147,7 +142,7 @@ export default async function RoomsPage({ params }: { params: { locale: string }
       <section className="container max-w-7xl py-24 relative">
         {/* Background with enhanced gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-cyan-600 to-blue-800 rounded-3xl blur-xl opacity-20"></div>
-        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 50%, #26C6DA 100%)'}}>
+        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'bg-gradient-cta'}}>
           <div className="absolute inset-0 bg-grid-white/[0.08] bg-[size:20px_20px]" />
 
           {/* Floating decorative elements */}

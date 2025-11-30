@@ -4,6 +4,7 @@ import { ArrowRight, Users, Calendar, Home, Handshake, Sparkles, Zap, Target } f
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ExternalLinkButton } from '@/components/external-link-warning';
+import { MarketingSlides } from '@/components/marketing-slides';
 import { officesApi, eventsApi, partnersApi } from '@/lib/supabase';
 
 export const revalidate = 60;
@@ -15,7 +16,7 @@ async function getStats() {
       eventsApi.count(),
       partnersApi.count(),
     ]);
-
+    
     return {
       members: 150, // Static for now
       availability: '24/7', // Always available
@@ -70,13 +71,13 @@ export default async function HomePage({ params }: { params: { locale: string } 
   return (
     <div className="flex flex-col">
       {/* Ultimate Hero Section with Stunning Blue Design */}
-      <section className="relative overflow-hidden py-28 md:py-40" style={{background: 'linear-gradient(135deg, #E0F2FE 0%, #B3E5FC 25%, #81D4FA 50%, #4FC3F7 75%, #29B6F6 100%)'}}>
+      <section className="relative overflow-hidden py-28 md:py-40 pt-20 md:pt-24 bg-gradient-hero-soft">
         <div className="absolute inset-0 bg-grid-white/[0.06] bg-[size:50px_50px]" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/35" />
 
         {/* Enhanced background blur effects */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/15 via-cyan-500/10 to-blue-800/15 rounded-3xl blur-2xl opacity-60"></div>
-
+        
         <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
             {/* Main Content - 8 columns */}
@@ -88,7 +89,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
                   <div className="absolute inset-0 bg-yellow-400/40 rounded-full blur-lg animate-ping"></div>
                 </div>
                 <span className="font-bold">{locale === 'ar' ? '🏢 مجمع الشركات الناشئة الأول في الرياض' : '🏢 Leading Entrepreneurship Hub in Riyadh'}</span>
-              </div>
+            </div>
 
               {/* Ultimate Main Heading with Multi-layer Shine Effects */}
               <h1 className="text-6xl md:text-8xl font-black tracking-tight text-slate-800 animate-fade-in-up stagger-1 drop-shadow-2xl mt-12 leading-tight">
@@ -106,8 +107,8 @@ export default async function HomePage({ params }: { params: { locale: string } 
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent animate-shine rounded-lg"></div>
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/40 to-transparent animate-shine rounded-lg" style={{animationDelay: '0.6s'}}></div>
                 </span>
-              </h1>
-
+            </h1>
+            
               {/* Enhanced Animated Separator */}
               <div className="flex justify-center lg:justify-end mt-12 mb-12">
                 <div className="relative">
@@ -123,36 +124,36 @@ export default async function HomePage({ params }: { params: { locale: string } 
                 {locale === 'ar'
                   ? 'نقدم لك مساحات عمل مرنة ومجهزة بالكامل، مجتمعاً داعماً من رواد الأعمال، وخدمات متكاملة لتنمية أعمالك في قلب الرياض'
                   : 'We offer fully equipped flexible workspaces, a supportive entrepreneurial community, and comprehensive services to grow your business in the heart of Riyadh'}
-              </p>
+            </p>
 
               {/* Ultimate CTA Buttons with Enhanced Design */}
               <div className="flex flex-wrap gap-8 justify-center lg:justify-start mt-16 animate-fade-in-up stagger-3">
-                <Button
-                  size="lg"
+              <Button 
+                size="lg" 
                   className="bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-800 shadow-2xl h-18 px-12 text-xl font-bold hover-scale group transition-all duration-700 rounded-3xl border-3 border-white/60 hover:border-blue-300 hover:shadow-blue-200/50"
-                  asChild
-                >
+                asChild
+              >
                   <Link href={`/${locale}/memberships`} className="flex items-center gap-4">
                     <div className="p-3 bg-blue-100 rounded-2xl group-hover:bg-blue-200 transition-all duration-300 group-hover:rotate-12">
                       <Target className="h-6 w-6 text-blue-600" />
                     </div>
                     <span>{t('hero.cta.memberships')}</span>
                     <ArrowRight className="h-6 w-6 group-hover:translate-x-2 transition-transform duration-300" />
-                  </Link>
-                </Button>
-
-                <Button
-                  size="lg"
+                </Link>
+              </Button>
+              
+              <Button
+                size="lg"
                   className="bg-transparent border-3 border-white/80 text-slate-700 hover:bg-white hover:text-blue-700 shadow-2xl h-18 px-12 text-xl font-bold hover-scale group transition-all duration-700 rounded-3xl backdrop-blur-lg hover:shadow-white/50"
-                  asChild
-                >
+                asChild
+              >
                   <Link href={`/${locale}/contact`} className="flex items-center gap-4">
                     <div className="p-3 bg-white/20 rounded-2xl group-hover:bg-slate-200 transition-all duration-300 group-hover:rotate-12">
                       <Sparkles className="h-6 w-6" />
                     </div>
                     <span>{t('hero.cta.bookTour')}</span>
-                  </Link>
-                </Button>
+                </Link>
+              </Button>
               </div>
 
               {/* Trust Indicators */}
@@ -302,7 +303,7 @@ export default async function HomePage({ params }: { params: { locale: string } 
       <section className="container py-24 relative">
         {/* Background with enhanced gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-cyan-600 to-blue-800 rounded-3xl blur-xl opacity-20"></div>
-        <Card className="relative overflow-hidden border-0 text-white animate-scale-in shadow-2xl" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 50%, #26C6DA 100%)'}}>
+        <Card className="relative overflow-hidden border-0 text-white animate-scale-in shadow-2xl bg-gradient-cta">
           <div className="absolute inset-0 bg-grid-white/[0.08] bg-[size:20px_20px]" />
 
           {/* Floating decorative elements */}
@@ -346,8 +347,8 @@ export default async function HomePage({ params }: { params: { locale: string } 
             </p>
 
             <div className="flex flex-wrap gap-6 justify-center">
-              <Button
-                size="lg"
+              <Button 
+                size="lg" 
                 className="bg-white hover:bg-blue-50 text-slate-800 hover:text-blue-800 h-16 px-12 text-lg font-bold shadow-2xl hover-scale group transition-all duration-500 rounded-2xl border-2 border-white/50 hover:border-blue-200"
                 asChild
               >
@@ -359,9 +360,9 @@ export default async function HomePage({ params }: { params: { locale: string } 
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
-
-              <Button
-                size="lg"
+              
+              <Button 
+                size="lg" 
                 className="bg-transparent border-2 border-white/90 text-white hover:bg-white hover:text-slate-800 h-16 px-12 text-lg font-bold shadow-2xl hover-scale group transition-all duration-500 rounded-2xl backdrop-blur-sm hover:shadow-white/25"
                 asChild
               >
@@ -391,6 +392,24 @@ export default async function HomePage({ params }: { params: { locale: string } 
             </div>
           </CardContent>
         </Card>
+      </section>
+
+      {/* Marketing Slides Section */}
+      <section className="py-16 bg-gradient-to-br from-slate-50 to-blue-50">
+        <div className="container max-w-7xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+              {locale === 'ar' ? 'شركاؤنا ونجاحاتنا' : 'Our Partners & Success Stories'}
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {locale === 'ar'
+                ? 'نفخر بشركائنا ونجاحات رواد الأعمال الذين دعمناهم في رحلتهم'
+                : 'We pride ourselves on our partners and the success stories of entrepreneurs we\'ve supported on their journey'}
+            </p>
+          </div>
+
+          <MarketingSlides locale={locale} />
+        </div>
       </section>
 
       {/* Decorative bottom gradient */}

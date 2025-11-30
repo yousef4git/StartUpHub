@@ -42,6 +42,14 @@
     --color-card-hover: #F9FAFB;
     --color-input: #FFFFFF;
     --color-input-border: #D1D5DB;
+    --color-hero-gradient-start: #E0F2FE;
+    --color-hero-gradient-25: #B3E5FC;
+    --color-hero-gradient-50: #81D4FA;
+    --color-hero-gradient-75: #4FC3F7;
+    --color-hero-gradient-end: #29B6F6;
+    --color-cta-gradient-start: #007B8E;
+    --color-cta-gradient-50: #00BCD4;
+    --color-cta-gradient-end: #26C6DA;
     
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -273,6 +281,14 @@
   /* Hero gradient background */
   .bg-gradient-hero {
     background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-teal-dark) 100%);
+  }
+
+  .bg-gradient-hero-soft {
+    background: linear-gradient(135deg, var(--color-hero-gradient-start) 0%, var(--color-hero-gradient-25) 25%, var(--color-hero-gradient-50) 50%, var(--color-hero-gradient-75) 75%, var(--color-hero-gradient-end) 100%);
+  }
+
+  .bg-gradient-cta {
+    background: linear-gradient(135deg, var(--color-cta-gradient-start) 0%, var(--color-cta-gradient-50) 50%, var(--color-cta-gradient-end) 100%);
   }
 
   /* Card enhancements */

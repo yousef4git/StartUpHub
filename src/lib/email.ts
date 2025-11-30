@@ -17,10 +17,8 @@ interface EmailOptions {
 export async function sendEmail(options: EmailOptions): Promise<boolean> {
   // In production, use Resend or configured SMTP
   // For now, log to console
-  console.log('📧 Sending email:', {
-    to: options.to,
-    subject: options.subject,
-  });
+  // Log email sending for debugging (remove in production)
+  // console.log('📧 Sending email:', { to: options.to, subject: options.subject });
 
   try {
     // If using Resend (uncomment in production):

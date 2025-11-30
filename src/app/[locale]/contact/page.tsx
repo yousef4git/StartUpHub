@@ -54,7 +54,7 @@ export default function ContactPage({ params }: { params: { locale: string } }) 
   return (
     <div className="flex flex-col gap-16">
       {/* Ultimate Contact Hero Section */}
-      <section className="relative overflow-hidden py-28 md:py-40 -mt-6" style={{background: 'linear-gradient(135deg, #E0F2FE 0%, #B3E5FC 25%, #81D4FA 50%, #4FC3F7 75%, #29B6F6 100%)'}}>
+      <section className="relative overflow-hidden py-28 md:py-40 pt-20 md:pt-24" style={{background: 'bg-gradient-hero-soft'}}>
         <div className="absolute inset-0 bg-grid-white/[0.06] bg-[size:50px_50px]" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/35" />
 

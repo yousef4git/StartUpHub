@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import { Sparkles, Handshake } from 'lucide-react';
+import Link from 'next/link';
+import { Sparkles, Handshake, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -27,10 +28,10 @@ export default async function PartnersPage({ params }: { params: { locale: strin
   return (
     <div className="flex flex-col gap-16">
       {/* Hero Section with Soft Blue Gradient Background */}
-      <section className="relative overflow-hidden py-24 md:py-36 -mt-6" style={{background: 'linear-gradient(135deg, #E0F2FE 0%, #B3E5FC 30%, #81D4FA 60%, #4FC3F7 100%)'}}>
+      <section className="relative overflow-hidden py-24 md:py-36 pt-20 md:pt-24 bg-gradient-hero-soft">
         <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:40px_40px]" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/30" />
-
+        
         <div className="container relative z-10">
           <div className="text-center max-w-4xl mx-auto animate-fade-in-up">
             <Badge className="mb-8 glass inline-flex items-center gap-3 px-8 py-4 text-sm font-medium text-slate-700 shadow-xl backdrop-blur-lg bg-white/60 border border-white/40 rounded-2xl hover:bg-white/70 transition-all duration-500">
@@ -121,7 +122,7 @@ export default async function PartnersPage({ params }: { params: { locale: strin
       <section className="container max-w-7xl py-24 relative">
         {/* Background with enhanced gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-cyan-600 to-blue-800 rounded-3xl blur-xl opacity-20"></div>
-        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 50%, #26C6DA 100%)'}}>
+        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'bg-gradient-cta'}}>
           <div className="absolute inset-0 bg-grid-white/[0.08] bg-[size:20px_20px]" />
 
           {/* Floating decorative elements */}

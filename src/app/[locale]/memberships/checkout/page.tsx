@@ -32,6 +32,7 @@ import type { MembershipPlan } from '@/types/memberships';
 interface FormData {
   // Company info
   companyName: string;
+  companyProfile: string;
   commercialRegistration: string;
   representativeName: string;
 
@@ -47,6 +48,10 @@ interface FormData {
   duration: string; // "1", "3", "6", "12" months
   startDate: string; // ISO date
   paymentMethod: string; // "bank_transfer"
+  discountCode: string;
+
+  // Bank Transfer
+  bankTransferReceipt: File | null;
 
   // Notes
   notes: string;
@@ -59,7 +64,6 @@ export default function CheckoutPage() {
   const membershipCode = searchParams.get('code');
 
   const [plan, setPlan] = useState<MembershipPlan | null>(null);
-  const [loading, setLoading] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [error, setError] = useState('');
 
@@ -91,6 +95,7 @@ export default function CheckoutPage() {
 
   const [formData, setFormData] = useState<FormData>({
     companyName: '',
+    companyProfile: '',
     commercialRegistration: '',
     representativeName: '',
     idDocument: null,
@@ -100,11 +105,69 @@ export default function CheckoutPage() {
     duration: '1',
     startDate: new Date().toISOString().split('T')[0],
     paymentMethod: 'bank_transfer',
+    discountCode: '',
+    bankTransferReceipt: null,
     notes: '',
   });
 
-  const handleFileChange = (field: 'idDocument' | 'vatCertificate', file: File | null) => {
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [discountAmount, setDiscountAmount] = useState(0);
+  const [discountValid, setDiscountValid] = useState<boolean | null>(null);
+  const [discountMessage, setDiscountMessage] = useState<string>('');
+  const [verifyingDiscount, setVerifyingDiscount] = useState(false);
+
+  const handleFileChange = (field: 'idDocument' | 'vatCertificate' | 'bankTransferReceipt', file: File | null) => {
     setFormData((prev) => ({ ...prev, [field]: file }));
+  };
+
+  const convertFileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+    });
+  };
+
+  const verifyDiscountCode = async () => {
+    if (!formData.discountCode.trim()) {
+      setDiscountValid(null);
+      setDiscountMessage('');
+      setDiscountAmount(0);
+      return;
+    }
+
+    setVerifyingDiscount(true);
+    try {
+      const response = await fetch('/api/discounts/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: formData.discountCode,
+          type: 'MEMBERSHIP',
+          amount: plan ? plan.priceSar : 0,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.valid) {
+        setDiscountValid(true);
+        setDiscountAmount(data.discount.discountAmount);
+        setDiscountMessage(isArabic ? 'تم تطبيق الخصم بنجاح!' : 'Discount applied successfully!');
+      } else {
+        setDiscountValid(false);
+        setDiscountAmount(0);
+        setDiscountMessage(data.error || (isArabic ? 'كود الخصم غير صالح' : 'Invalid discount code'));
+      }
+    } catch (error) {
+      setDiscountValid(false);
+      setDiscountAmount(0);
+      setDiscountMessage(isArabic ? 'حدث خطأ في التحقق من الكود' : 'Error verifying discount code');
+    } finally {
+      setVerifyingDiscount(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -118,8 +181,16 @@ export default function CheckoutPage() {
         throw new Error(isArabic ? 'يرجى تعبئة جميع الحقول المطلوبة' : 'Please fill all required fields');
       }
 
+      if (!formData.companyProfile) {
+        throw new Error(isArabic ? 'يرجى كتابة بروفايل الشركة' : 'Please write company profile');
+      }
+
       if (!formData.idDocument) {
         throw new Error(isArabic ? 'يرجى رفع نسخة من الهوية/الإقامة' : 'Please upload ID/Iqama document');
+      }
+
+      if (!formData.bankTransferReceipt) {
+        throw new Error(isArabic ? 'يرجى رفع إيصال التحويل البنكي' : 'Please upload bank transfer receipt');
       }
 
       // If plan requires commercial registration
@@ -136,19 +207,68 @@ export default function CheckoutPage() {
         }
       }
 
-      // TODO: Upload files to Supabase Storage
-      // TODO: Create contract record in database
-      // TODO: Send confirmation email
+      // Convert files to base64
+      const [idDocumentBase64, vatCertificateBase64, bankTransferReceiptBase64] = await Promise.all([
+        convertFileToBase64(formData.idDocument),
+        formData.vatCertificate ? convertFileToBase64(formData.vatCertificate) : Promise.resolve(undefined),
+        convertFileToBase64(formData.bankTransferReceipt),
+      ]);
 
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      // Calculate total price
+      const totalMonths = parseInt(formData.duration);
+      const monthlyPrice = plan.priceSar;
+      const subtotal = monthlyPrice * totalMonths;
+      const vat = subtotal * 0.15;
+      const totalBeforeDiscount = subtotal + vat;
+      const finalPrice = totalBeforeDiscount - discountAmount;
 
-      console.log('Contract data:', {
-        ...formData,
-        planCode: plan?.code,
-        idDocumentName: formData.idDocument?.name,
-        vatCertificateName: formData.vatCertificate?.name,
+      // Apply discount code if valid
+      if (discountValid && formData.discountCode) {
+        try {
+          await fetch('/api/discounts/apply', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: formData.discountCode }),
+          });
+        } catch (applyError) {
+          console.warn('Failed to apply discount usage:', applyError);
+          // Don't fail the booking if discount application fails
+        }
+      }
+
+      // Create booking data
+      const bookingData = {
+        bookingType: 'MEMBERSHIP' as const,
+        membershipPlanId: plan.id,
+        companyName: formData.companyName || formData.representativeName,
+        companyProfile: formData.companyProfile,
+        contactName: formData.representativeName,
+        contactEmail: formData.email,
+        contactPhone: formData.phone,
+        discountCode: formData.discountCode || undefined,
+        discountAmount: discountAmount,
+        finalPrice: finalPrice,
+        notes: formData.notes,
+        bankTransferReceipt: bankTransferReceiptBase64,
+        idDocument: idDocumentBase64,
+        vatCertificate: vatCertificateBase64,
+      };
+
+      // Submit booking
+      const response = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(bookingData),
       });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to create booking');
+      }
+
+      const result = await response.json();
 
       setSubmitSuccess(true);
     } catch (err: any) {
@@ -299,6 +419,26 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className="space-y-2">
+                    <Label htmlFor="companyProfile">
+                      {isArabic ? 'بروفايل الشركة / وصف مختصر' : 'Company Profile / Brief Description'}
+                      <span className="text-destructive">*</span>
+                    </Label>
+                    <Textarea
+                      id="companyProfile"
+                      value={formData.companyProfile}
+                      onChange={(e) => setFormData({ ...formData, companyProfile: e.target.value })}
+                      placeholder={
+                        isArabic
+                          ? 'اكتب وصفاً مختصراً عن شركتك، أهدافها، وما تقدمه...'
+                          : 'Write a brief description about your company, its goals, and what it offers...'
+                      }
+                      required
+                      disabled={loading}
+                      rows={4}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
                     <Label htmlFor="commercialRegistration">
                       {isArabic ? 'رقم السجل التجاري' : 'Commercial Registration Number'}
                       {plan.requiresCommercialRegistration && <span className="text-destructive">*</span>}
@@ -440,6 +580,35 @@ export default function CheckoutPage() {
                       </div>
                     </div>
                   )}
+
+                  {/* Bank Transfer Receipt */}
+                  <div className="space-y-2">
+                    <Label htmlFor="bankTransferReceipt">
+                      {isArabic ? 'إيصال التحويل البنكي' : 'Bank Transfer Receipt'}
+                      <span className="text-destructive">*</span>
+                    </Label>
+                    <div className="flex items-center gap-3">
+                      <Input
+                        id="bankTransferReceipt"
+                        type="file"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        onChange={(e) =>
+                          handleFileChange('bankTransferReceipt', e.target.files?.[0] || null)
+                        }
+                        required
+                        disabled={loading}
+                        className="h-12"
+                      />
+                      {formData.bankTransferReceipt && (
+                        <CheckCircle2 className="h-5 w-5 text-success flex-shrink-0" />
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {isArabic
+                        ? 'يرجى رفع إيصال التحويل البنكي بعد إتمام الدفع'
+                        : 'Please upload the bank transfer receipt after completing the payment'}
+                    </p>
+                  </div>
                 </CardContent>
               </Card>
 
@@ -500,6 +669,45 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className="space-y-2">
+                    <Label htmlFor="discountCode">
+                      {isArabic ? 'كود الخصم (اختياري)' : 'Discount Code (Optional)'}
+                    </Label>
+                    <div className="flex gap-2">
+                      <Input
+                        id="discountCode"
+                        value={formData.discountCode}
+                        onChange={(e) => {
+                          setFormData({ ...formData, discountCode: e.target.value.toUpperCase() });
+                          setDiscountValid(null);
+                          setDiscountMessage('');
+                          setDiscountAmount(0);
+                        }}
+                        placeholder={isArabic ? 'أدخل كود الخصم' : 'Enter discount code'}
+                        disabled={loading}
+                        className="h-12 uppercase"
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={verifyDiscountCode}
+                        disabled={verifyingDiscount || loading || !formData.discountCode.trim()}
+                        className="h-12 px-4"
+                      >
+                        {verifyingDiscount ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          isArabic ? 'تحقق' : 'Verify'
+                        )}
+                      </Button>
+                    </div>
+                    {discountMessage && (
+                      <p className={`text-sm ${discountValid ? 'text-green-600' : 'text-red-600'}`}>
+                        {discountMessage}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
                     <Label htmlFor="paymentMethod">
                       {isArabic ? 'طريقة الدفع' : 'Payment Method'}
                     </Label>
@@ -517,11 +725,16 @@ export default function CheckoutPage() {
                         </SelectItem>
                       </SelectContent>
                     </Select>
-                    <p className="text-xs text-muted-foreground">
+                    <div className="text-xs text-muted-foreground space-y-1">
+                      <p>
                       {isArabic
                         ? 'سيتم إرسال تفاصيل الحساب البنكي عبر البريد الإلكتروني'
                         : 'Bank account details will be sent via email'}
                     </p>
+                      <p className="font-semibold text-primary">
+                        {isArabic ? 'رقم الحساب البنكي (IBAN): SA25191919199111' : 'Bank Account (IBAN): SA25191919199111'}
+                      </p>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -623,14 +836,22 @@ export default function CheckoutPage() {
                       {vat.toLocaleString()} {isArabic ? 'ر.س' : 'SAR'}
                     </span>
                   </div>
+                  {discountAmount > 0 && (
+                    <div className="flex justify-between text-green-600">
+                      <span>{isArabic ? 'الخصم' : 'Discount'}</span>
+                      <span className="font-medium">
+                        -{discountAmount.toLocaleString()} {isArabic ? 'ر.س' : 'SAR'}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <Separator />
 
                 <div className="flex justify-between items-baseline">
-                  <span className="text-lg font-bold">{isArabic ? 'المجموع' : 'Total'}</span>
+                  <span className="text-lg font-bold">{isArabic ? 'المجموع النهائي' : 'Final Total'}</span>
                   <span className="text-3xl font-bold gradient-text">
-                    {total.toLocaleString()}
+                    {(total - discountAmount).toLocaleString()}
                     <span className="text-base text-muted-foreground ms-1">
                       {isArabic ? 'ر.س' : 'SAR'}
                     </span>

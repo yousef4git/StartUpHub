@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Users, Plus, ArrowLeft, Trash2, Handshake, Pencil, Megaphone, Eye, EyeOff, Image } from 'lucide-react';
+import { Users, Plus, ArrowLeft, Trash2, Handshake, Pencil, Megaphone, Eye, EyeOff, Image, ExternalLink, Info } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
 import { FileUpload } from '@/components/ui/file-upload';
 import { companiesApi, partnersApi } from '@/lib/supabase';
 import Link from 'next/link';
@@ -733,6 +736,16 @@ export default function AdminCommunityPage({ params }: { params: { locale: strin
         </Button>
       </div>
 
+      {/* Development Notice */}
+      <Alert className="border-blue-200 bg-blue-50 dark:bg-blue-950/30 dark:border-blue-800">
+        <Info className="h-4 w-4 text-blue-600" />
+        <AlertDescription className="text-blue-800 dark:text-blue-200">
+          {locale === 'ar'
+            ? '🔄 البيانات المعروضة حالياً محلية لأغراض التطوير والاختبار. في المرحلة القادمة سيتم ربط النظام مع قاعدة بيانات Oracle ERP للحصول على البيانات الفعلية.'
+            : '🔄 The displayed data is currently local for development and testing purposes. In the next phase, the system will be integrated with Oracle ERP database to fetch real-time data.'}
+        </AlertDescription>
+      </Alert>
+
       <Tabs defaultValue="companies" className="w-full">
         <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3">
           <TabsTrigger value="companies">{locale === 'ar' ? 'الشركات' : 'Companies'}</TabsTrigger>
@@ -1112,6 +1125,250 @@ export default function AdminCommunityPage({ params }: { params: { locale: strin
               )}
             </CardContent>
           </Card>
+        </TabsContent>
+
+        {/* Marketing Slides Tab */}
+        <TabsContent value="slides" className="mt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Add/Edit Form */}
+            <Card className="lg:col-span-1">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 justify-between">
+                  <span className="flex items-center gap-2">
+                    {editingSlide ? <Pencil className="h-5 w-5" /> : <Megaphone className="h-5 w-5" />}
+                    {editingSlide
+                      ? (locale === 'ar' ? 'تعديل الشريحة التسويقية' : 'Edit Marketing Slide')
+                      : (locale === 'ar' ? 'إضافة شريحة تسويقية' : 'Add Marketing Slide')
+                    }
+                  </span>
+                  {editingSlide && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setEditingSlide(null);
+                        setSlideImage([]);
+                        setMessage(null);
+                      }}
+                    >
+                      {locale === 'ar' ? 'إلغاء' : 'Cancel'}
+                    </Button>
+                  )}
+                </CardTitle>
+                <CardDescription>
+                  {editingSlide
+                    ? (locale === 'ar' ? 'قم بتعديل بيانات الشريحة التسويقية' : 'Edit marketing slide details')
+                    : (locale === 'ar' ? 'املأ البيانات لإضافة شريحة تسويقية جديدة' : 'Fill in the details to add a new marketing slide')
+                  }
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={editingSlide ? handleUpdateSlide : handleSlideSubmit} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="type">{locale === 'ar' ? 'نوع الشريحة *' : 'Slide Type *'}</Label>
+                    <Select name="type" defaultValue={editingSlide?.type || "ANNOUNCEMENT"} required>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="PARTNER">{locale === 'ar' ? 'شريك' : 'Partner'}</SelectItem>
+                        <SelectItem value="ACCELERATOR">{locale === 'ar' ? 'مسرع أعمال' : 'Accelerator'}</SelectItem>
+                        <SelectItem value="SUCCESS_STORY">{locale === 'ar' ? 'قصة نجاح' : 'Success Story'}</SelectItem>
+                        <SelectItem value="ANNOUNCEMENT">{locale === 'ar' ? 'إعلان' : 'Announcement'}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="title_ar">{locale === 'ar' ? 'العنوان (عربي) *' : 'Title (Arabic) *'}</Label>
+                    <Input
+                      id="title_ar"
+                      name="title_ar"
+                      defaultValue={editingSlide?.title_ar || ''}
+                      placeholder={locale === 'ar' ? 'عنوان الشريحة بالعربية' : 'Slide title in Arabic'}
+                      required
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="title_en">{locale === 'ar' ? 'العنوان (إنجليزي) *' : 'Title (English) *'}</Label>
+                    <Input
+                      id="title_en"
+                      name="title_en"
+                      defaultValue={editingSlide?.title_en || ''}
+                      placeholder={locale === 'ar' ? 'عنوان الشريحة بالإنجليزية' : 'Slide title in English'}
+                      required
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="description_ar">{locale === 'ar' ? 'الوصف (عربي)' : 'Description (Arabic)'}</Label>
+                    <Textarea
+                      id="description_ar"
+                      name="description_ar"
+                      defaultValue={editingSlide?.description_ar || ''}
+                      placeholder={locale === 'ar' ? 'وصف الشريحة بالعربية' : 'Slide description in Arabic'}
+                      rows={3}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="description_en">{locale === 'ar' ? 'الوصف (إنجليزي)' : 'Description (English)'}</Label>
+                    <Textarea
+                      id="description_en"
+                      name="description_en"
+                      defaultValue={editingSlide?.description_en || ''}
+                      placeholder={locale === 'ar' ? 'وصف الشريحة بالإنجليزية' : 'Slide description in English'}
+                      rows={3}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="linkUrl">{locale === 'ar' ? 'رابط الوجهة' : 'Destination Link'}</Label>
+                    <Input
+                      id="linkUrl"
+                      name="linkUrl"
+                      type="url"
+                      defaultValue={editingSlide?.linkUrl || ''}
+                      placeholder="https://example.com"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="sortOrder">{locale === 'ar' ? 'ترتيب العرض' : 'Display Order'}</Label>
+                    <Input
+                      id="sortOrder"
+                      name="sortOrder"
+                      type="number"
+                      defaultValue={editingSlide?.sortOrder || 0}
+                      min="0"
+                    />
+                  </div>
+
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      id="isActive"
+                      name="isActive"
+                      defaultChecked={editingSlide?.isActive ?? true}
+                      className="rounded"
+                    />
+                    <Label htmlFor="isActive" className="text-sm">
+                      {locale === 'ar' ? 'نشط' : 'Active'}
+                    </Label>
+                  </div>
+
+                  <Button type="submit" className="w-full" disabled={isSubmitting}>
+                    {isSubmitting
+                      ? (locale === 'ar' ? 'جاري الحفظ...' : 'Saving...')
+                      : (editingSlide
+                          ? (locale === 'ar' ? 'تحديث الشريحة' : 'Update Slide')
+                          : (locale === 'ar' ? 'إضافة الشريحة' : 'Add Slide')
+                        )
+                    }
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+
+            {/* Slides List */}
+            <Card className="lg:col-span-2">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Megaphone className="h-5 w-5" />
+                  {locale === 'ar' ? 'الشرائح التسويقية' : 'Marketing Slides'}
+                </CardTitle>
+                <CardDescription>
+                  {locale === 'ar' ? 'قائمة الشرائح التسويقية المضافة' : 'List of added marketing slides'}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="p-0">
+                <div className="divide-y">
+                  {marketingSlides.length === 0 ? (
+                    <div className="text-center py-12 text-muted-foreground">
+                      <Megaphone className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                      <p>{locale === 'ar' ? 'لا توجد شرائح تسويقية مضافة بعد' : 'No marketing slides added yet'}</p>
+                    </div>
+                  ) : (
+                    marketingSlides.map((slide) => (
+                      <div key={slide.id} className="p-6 hover:bg-muted/50 transition-colors">
+                        <div className="flex justify-between items-start mb-4">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-3 mb-2">
+                              <div className={`w-3 h-3 rounded-full ${
+                                slide.type === 'PARTNER' ? 'bg-blue-500' :
+                                slide.type === 'ACCELERATOR' ? 'bg-green-500' :
+                                slide.type === 'SUCCESS_STORY' ? 'bg-purple-500' :
+                                'bg-orange-500'
+                              }`} />
+                              <h3 className="font-semibold text-lg">
+                                {locale === 'ar' ? slide.title_ar : slide.title_en}
+                              </h3>
+                              <Badge variant="outline" className="text-xs">
+                                {slide.type === 'PARTNER' ? (locale === 'ar' ? 'شريك' : 'Partner') :
+                                 slide.type === 'ACCELERATOR' ? (locale === 'ar' ? 'مسرع' : 'Accelerator') :
+                                 slide.type === 'SUCCESS_STORY' ? (locale === 'ar' ? 'نجاح' : 'Success') :
+                                 (locale === 'ar' ? 'إعلان' : 'Announcement')}
+                              </Badge>
+                              <Badge className={slide.isActive ? 'bg-green-500' : 'bg-gray-500'}>
+                                {slide.isActive ? (locale === 'ar' ? 'نشط' : 'Active') : (locale === 'ar' ? 'غير نشط' : 'Inactive')}
+                              </Badge>
+                            </div>
+                            {(locale === 'ar' ? slide.description_ar : slide.description_en) && (
+                              <p className="text-sm text-muted-foreground mb-2">
+                                {locale === 'ar' ? slide.description_ar : slide.description_en}
+                              </p>
+                            )}
+                            {slide.linkUrl && (
+                              <a
+                                href={slide.linkUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sm text-primary hover:underline inline-flex items-center gap-1"
+                              >
+                                <ExternalLink className="h-3 w-3" />
+                                {locale === 'ar' ? 'رابط الوجهة' : 'Destination Link'}
+                              </a>
+                            )}
+                          </div>
+                          <div className="flex gap-2">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => toggleSlideStatus(slide.id, !slide.isActive)}
+                              className="h-8 w-8 p-0"
+                            >
+                              {slide.isActive ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleEditSlide(slide)}
+                              className="h-8 w-8 p-0"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleDeleteSlide(slide.id)}
+                              className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {locale === 'ar' ? 'ترتيب العرض:' : 'Display Order:'} {slide.sortOrder}
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </TabsContent>
       </Tabs>
     </div>

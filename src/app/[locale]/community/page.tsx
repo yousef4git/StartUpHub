@@ -1,20 +1,47 @@
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import { Globe, Sparkles, Users, Star, ArrowRight, Building } from 'lucide-react';
+import { Globe, Sparkles, Users, Star, ArrowRight, Building, Crown } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLinkWarning } from '@/components/external-link-warning';
-import { companiesApi } from '@/lib/supabase';
+import companiesData from '@/../data/companies.json';
+import { prisma } from '@/lib/prisma';
 
 export const revalidate = 3600;
 
 async function getCompanies() {
   try {
-    return await companiesApi.getAll();
+    // Get companies with active memberships
+    const companiesWithMemberships = await prisma.booking.findMany({
+      where: {
+        bookingType: 'MEMBERSHIP',
+        status: 'APPROVED'
+      },
+      select: {
+        companyName: true,
+        companyProfile: true,
+      },
+      distinct: ['companyName']
+    });
+
+    // Convert membership companies to company format
+    const membershipCompanies = companiesWithMemberships.map((booking, index) => ({
+      id: `membership-${index}`,
+      name: booking.companyName,
+      oneLiner_ar: booking.companyProfile || booking.companyName,
+      oneLiner_en: booking.companyProfile || booking.companyName,
+      logoUrl: null,
+      website: null,
+      isMember: true,
+    }));
+
+    // Combine with static companies data
+    return [...companiesData, ...membershipCompanies];
   } catch (error) {
     console.error('Error loading companies:', error);
-    return [];
+    // Fallback to static data
+    return companiesData;
   }
 }
 
@@ -27,7 +54,7 @@ export default async function CommunityPage({ params }: { params: { locale: stri
   return (
     <div className="flex flex-col gap-16">
       {/* Ultimate Community Hero Section */}
-      <section className="relative overflow-hidden py-28 md:py-40 -mt-6" style={{background: 'linear-gradient(135deg, #E0F2FE 0%, #B3E5FC 25%, #81D4FA 50%, #4FC3F7 75%, #29B6F6 100%)'}}>
+      <section className="relative overflow-hidden py-28 md:py-40 pt-20 md:pt-24" style={{background: 'bg-gradient-hero-soft'}}>
         <div className="absolute inset-0 bg-grid-white/[0.06] bg-[size:50px_50px]" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-white/35" />
 
@@ -143,8 +170,14 @@ export default async function CommunityPage({ params }: { params: { locale: stri
                         />
                       </div>
                     )}
-                    <CardTitle className="text-2xl font-bold group-hover:text-primary transition-colors">
+                    <CardTitle className="text-2xl font-bold group-hover:text-primary transition-colors flex items-center gap-3">
                       {company.name}
+                      {company.isMember && (
+                        <Badge className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white border-0 px-2 py-1 text-xs font-bold shadow-lg">
+                          <Crown className="h-3 w-3 mr-1" />
+                          {locale === 'ar' ? 'عضو' : 'Member'}
+                        </Badge>
+                      )}
                     </CardTitle>
                     <CardDescription className="text-base leading-relaxed pt-2">
                       {oneLiner}

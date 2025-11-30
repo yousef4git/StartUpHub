@@ -11,6 +11,7 @@ datasource db {
 enum UserRole {
   USER
   EMPLOYEE
+  ADMIN
 }
 
 model User {
@@ -22,6 +23,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   auditLogs AuditLog[]
+  bookings  Booking[]
 
   @@map("users")
 }
@@ -46,6 +48,7 @@ model Office {
   updatedAt       DateTime      @updatedAt
 
   contracts Contract[]
+  bookings  Booking[]
 
   @@map("offices")
 }
@@ -83,26 +86,38 @@ model Room {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
+  bookings Booking[]
+
   @@map("rooms")
 }
 
+enum EventType {
+  SPEAKER
+  WORKSHOP
+  NETWORKING
+  CONFERENCE
+  OTHER
+}
+
 model Event {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   title_ar       String
   title_en       String
-  slug           String   @unique
+  slug           String    @unique
   startAt        DateTime
   endAt          DateTime
   location       String
   capacity       Int?
-  description_ar String   @db.Text
-  description_en String   @db.Text
+  description_ar String    @db.Text
+  description_en String    @db.Text
   coverImg       String?
-  isPublished    Boolean  @default(false)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  eventType      EventType @default(OTHER)
+  isPublished    Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
-  rsvps RSVP[]
+  rsvps   RSVP[]
+  reviews Review[]
 
   @@map("events")
 }
@@ -110,6 +125,116 @@ model Event {
 enum RSVPStatus {
   CONFIRMED
   WAITING
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  COMPLETED
+  CANCELLED
+}
+
+enum BookingType {
+  MEMBERSHIP
+  OFFICE
+  ROOM
+}
+
+model Booking {
+  id                  String        @id @default(cuid())
+  bookingType         BookingType
+  membershipPlanId    String?
+  officeId            String?
+  roomId              String?
+  userId              String?
+  companyName         String
+  companyProfile      String?       @db.Text
+  contactName         String
+  contactEmail        String
+  contactPhone        String
+  discountCode        String?
+  discountAmount      Decimal?      @db.Decimal(10, 2)
+  finalPrice          Decimal       @db.Decimal(10, 2)
+  status              BookingStatus @default(PENDING)
+  bankTransferReceipt String?
+  notes               String?       @db.Text
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  membershipPlan MembershipPlan? @relation(fields: [membershipPlanId], references: [id])
+  office         Office?         @relation(fields: [officeId], references: [id])
+  room           Room?           @relation(fields: [roomId], references: [id])
+  user           User?           @relation(fields: [userId], references: [id])
+  discount      DiscountCode?    @relation(fields: [discountCode], references: [code])
+
+  @@map("bookings")
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+model DiscountCode {
+  id             String        @id @default(cuid())
+  code           String        @unique
+  description    String?
+  type           DiscountType
+  value          Float
+  maxUses        Int?
+  usedCount      Int           @default(0)
+  validFrom      DateTime
+  validUntil     DateTime
+  isActive       Boolean       @default(true)
+  applicableTo   String[]      @default([])
+  minimumAmount  Float         @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  bookings Booking[]
+
+  @@map("discount_codes")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  eventId   String?
+  userName  String
+  userEmail String
+  rating    Int      // 1-5 stars
+  comment   String?  @db.Text
+  isVisible Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  event Event? @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+
+enum MarketingSlideType {
+  PARTNER
+  ACCELERATOR
+  SUCCESS_STORY
+  ANNOUNCEMENT
+}
+
+model MarketingSlide {
+  id          String              @id @default(cuid())
+  type        MarketingSlideType
+  title_ar    String
+  title_en    String
+  description_ar String?          @db.Text
+  description_en String?          @db.Text
+  imageUrl    String?
+  linkUrl     String?
+  sortOrder   Int                 @default(0)
+  isActive    Boolean             @default(true)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  @@map("marketing_slides")
 }
 
 model RSVP {
@@ -171,6 +296,8 @@ model MembershipPlan {
   sortOrder   Int            @default(0)
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
+
+  bookings Booking[]
 
   @@map("membership_plans")
 }

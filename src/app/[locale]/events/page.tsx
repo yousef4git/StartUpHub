@@ -4,14 +4,16 @@ import { Calendar, MapPin, Users, Sparkles, Clock, ArrowRight } from 'lucide-rea
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { eventsApi } from '@/lib/supabase';
 import { formatDate, formatDateTime } from '@/lib/utils';
+import eventsData from '@/../data/events.json';
 
 export const revalidate = 300; // Revalidate every 5 minutes
 
 async function getUpcomingEvents() {
   try {
-    return await eventsApi.getUpcoming();
+    // Filter events that are upcoming (after current date)
+    const now = new Date();
+    return eventsData.filter(event => new Date(event.date) > now);
   } catch (error) {
     console.error('Error loading upcoming events:', error);
     return [];
@@ -27,10 +29,10 @@ export default async function EventsPage({ params }: { params: { locale: string 
   return (
     <div className="flex flex-col gap-16">
       {/* Hero Section with Soft Blue Gradient Background */}
-      <section className="relative overflow-hidden py-24 md:py-36 -mt-6" style={{background: 'linear-gradient(135deg, #E0F2FE 0%, #B3E5FC 30%, #81D4FA 60%, #4FC3F7 100%)'}}>
+      <section className="relative overflow-hidden py-24 md:py-36 pt-20 md:pt-24 bg-gradient-hero-soft">
         <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:40px_40px]" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/30" />
-
+        
         <div className="container relative z-10">
           <div className="text-center max-w-4xl mx-auto animate-fade-in-up">
             <Badge className="mb-8 glass inline-flex items-center gap-3 px-8 py-4 text-sm font-medium text-slate-700 shadow-xl backdrop-blur-lg bg-white/60 border border-white/40 rounded-2xl hover:bg-white/70 transition-all duration-500">
@@ -105,10 +107,10 @@ export default async function EventsPage({ params }: { params: { locale: string 
                       <div className="flex items-start gap-4 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl border-2 border-blue-200/60 shadow-lg">
                         <Calendar className="h-6 w-6 text-blue-500 mt-1" />
                         <div className="flex-1">
-                          <div className="font-bold text-slate-800 text-lg">{formatDateTime(event.startAt, locale)}</div>
+                          <div className="font-bold text-slate-800 text-lg">{formatDateTime(event.date, locale)}</div>
                           <div className="text-base text-slate-600 mt-2 flex items-center gap-2">
                             <Clock className="h-4 w-4" />
-                            {locale === 'ar' ? 'حتى' : 'until'} {formatDateTime(event.endAt, locale)}
+                            {locale === 'ar' ? 'حتى' : 'until'} {formatDateTime(event.endDate, locale)}
                           </div>
                         </div>
                       </div>
@@ -121,7 +123,7 @@ export default async function EventsPage({ params }: { params: { locale: string 
                     </div>
 
                     <div className="pt-6">
-                      <Button
+                      <Button 
                         className="w-full h-16 text-lg font-semibold bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white shadow-xl hover:shadow-2xl hover-scale group rounded-2xl transition-all duration-500"
                         asChild
                       >
@@ -143,7 +145,7 @@ export default async function EventsPage({ params }: { params: { locale: string 
       <section className="container max-w-7xl py-24 relative">
         {/* Background with enhanced gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-cyan-600 to-blue-800 rounded-3xl blur-xl opacity-20"></div>
-        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'linear-gradient(135deg, #007B8E 0%, #00BCD4 50%, #26C6DA 100%)'}}>
+        <Card className="relative overflow-hidden border-0 text-white shadow-2xl animate-scale-in rounded-3xl" style={{background: 'bg-gradient-cta'}}>
           <div className="absolute inset-0 bg-grid-white/[0.08] bg-[size:20px_20px]" />
 
           {/* Floating decorative elements */}

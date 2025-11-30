@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Plus, ArrowLeft, Trash2, Pencil, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Plus, ArrowLeft, Trash2, Pencil, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 type Status = 'AVAILABLE' | 'RENTED' | 'MAINTENANCE';
 
 interface Office {
@@ -45,6 +45,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 export default function AdminOfficesPage({ params }: { params: { locale: string } }) {
   const { locale } = params;
@@ -73,7 +74,114 @@ export default function AdminOfficesPage({ params }: { params: { locale: string 
     try {
       setIsLoading(true);
       const data = await officesApi.getAll();
-      setOffices((data as Office[]) || []);
+
+      if (data && data.length > 0) {
+        setOffices(data as Office[]);
+      } else {
+        // Sample data for testing - مجموعة متنوعة من المكاتب مع تفاصيل شاملة
+        setOffices([
+          {
+            id: 'sample-001',
+            name: 'مكتب الريادة الأول',
+            sizeSqm: 28,
+            monthlyPriceSar: 2800,
+            floor: 3,
+            status: 'AVAILABLE' as Status,
+            amenities: ['إنترنت فائق السرعة', 'شاشة عرض 4K', 'طابعة ليزر', 'قهوة وشاي مجاني', 'مكيف هواء ذكي', 'إضاءة LED'],
+            photos: ['/images/offices/prime-1.jpg', '/images/offices/prime-2.jpg'],
+          },
+          {
+            id: 'sample-002',
+            name: 'مكتب الإبداع',
+            sizeSqm: 22,
+            monthlyPriceSar: 2200,
+            floor: 2,
+            status: 'AVAILABLE' as Status,
+            amenities: ['إنترنت عالي السرعة', 'لوح أبيض تفاعلي', 'طابعة', 'مطبخ مشترك', 'منطقة راحة', 'إضاءة متنوعة'],
+            photos: ['/images/offices/creativity-1.jpg'],
+          },
+          {
+            id: 'sample-003',
+            name: 'مكتب التكنولوجيا',
+            sizeSqm: 18,
+            monthlyPriceSar: 1800,
+            floor: 4,
+            status: 'RENTED' as Status,
+            amenities: ['إنترنت غيغابت', 'شاشات متعددة', 'أجهزة كمبيوتر', 'مكتبة تقنية', 'غرفة اجتماعات صغيرة'],
+            photos: ['/images/offices/tech-1.jpg', '/images/offices/tech-2.jpg', '/images/offices/tech-3.jpg'],
+          },
+          {
+            id: 'sample-004',
+            name: 'مكتب الشركات الناشئة',
+            sizeSqm: 25,
+            monthlyPriceSar: 2500,
+            floor: 1,
+            status: 'AVAILABLE' as Status,
+            amenities: ['إنترنت سريع', 'شاشة عرض', 'أريكة مريحة', 'مطبخ صغير', 'منطقة عمل خارجية', 'أقفال ذكية'],
+            photos: ['/images/offices/startup-1.jpg'],
+          },
+          {
+            id: 'sample-005',
+            name: 'مكتب الاجتماعات التنفيذي',
+            sizeSqm: 35,
+            monthlyPriceSar: 3500,
+            floor: 5,
+            status: 'MAINTENANCE' as Status,
+            amenities: ['إنترنت عالي السرعة', 'شاشة عرض كبيرة', 'نظام صوتي متطور', 'طاولة اجتماعات كبيرة', 'كراسي تنفيذية', 'مكيف مركزي'],
+            photos: ['/images/offices/executive-1.jpg', '/images/offices/executive-2.jpg'],
+          },
+          {
+            id: 'sample-006',
+            name: 'مكتب التصميم الإبداعي',
+            sizeSqm: 32,
+            monthlyPriceSar: 3200,
+            floor: 3,
+            status: 'AVAILABLE' as Status,
+            amenities: ['إنترنت فائق السرعة', 'شاشات كبيرة', 'أدوات تصميم', 'منطقة عرض', 'إضاءة احترافية', 'طاولات رسم'],
+            photos: ['/images/offices/design-1.jpg', '/images/offices/design-2.jpg'],
+          },
+          {
+            id: 'sample-007',
+            name: 'مكتب الاستشارات',
+            sizeSqm: 20,
+            monthlyPriceSar: 2000,
+            floor: 2,
+            status: 'RENTED' as Status,
+            amenities: ['إنترنت سريع', 'هاتف IP', 'مكتبة', 'غرفة اجتماعات', 'منطقة استقبال', 'أرشيف آمن'],
+            photos: ['/images/offices/consulting-1.jpg'],
+          },
+          {
+            id: 'sample-008',
+            name: 'مكتب الفريق الصغير',
+            sizeSqm: 40,
+            monthlyPriceSar: 3800,
+            floor: 4,
+            status: 'AVAILABLE' as Status,
+            amenities: ['إنترنت غيغابت', 'منطقة عمل مشتركة', 'غرفة اجتماعات', 'مطبخ', 'منطقة راحة', 'مكاتب مريحة'],
+            photos: ['/images/offices/team-1.jpg', '/images/offices/team-2.jpg'],
+          },
+          {
+            id: 'sample-009',
+            name: 'مكتب الابتكار',
+            sizeSqm: 30,
+            monthlyPriceSar: 3000,
+            floor: 1,
+            status: 'AVAILABLE' as Status,
+            amenities: ['إنترنت 5G', 'شاشة تعمل باللمس', 'طابعة 3D', 'مختبر صغير', 'منطقة تجارب', 'أدوات إبداعية'],
+            photos: ['/images/offices/innovation-1.jpg'],
+          },
+          {
+            id: 'sample-010',
+            name: 'مكتب الشركاء',
+            sizeSqm: 45,
+            monthlyPriceSar: 4200,
+            floor: 5,
+            status: 'RENTED' as Status,
+            amenities: ['إنترنت مخصص', 'قاعة اجتماعات كبيرة', 'مطبخ احترافي', 'غرفة استقبال', 'مكتبة شاملة', 'أجهزة عرض'],
+            photos: ['/images/offices/partners-1.jpg', '/images/offices/partners-2.jpg', '/images/offices/partners-3.jpg'],
+          },
+        ] as Office[]);
+      }
     } catch (error) {
       console.error('Error loading offices:', error);
       setMessage({
@@ -232,6 +340,16 @@ export default function AdminOfficesPage({ params }: { params: { locale: string 
           </Link>
         </Button>
       </div>
+
+      {/* Development Notice */}
+      <Alert className="border-blue-200 bg-blue-50 dark:bg-blue-950/30 dark:border-blue-800">
+        <Info className="h-4 w-4 text-blue-600" />
+        <AlertDescription className="text-blue-800 dark:text-blue-200">
+          {locale === 'ar'
+            ? '🔄 البيانات المعروضة حالياً محلية لأغراض التطوير والاختبار. في المرحلة القادمة سيتم ربط النظام مع قاعدة بيانات Oracle ERP للحصول على البيانات الفعلية.'
+            : '🔄 The displayed data is currently local for development and testing purposes. In the next phase, the system will be integrated with Oracle ERP database to fetch real-time data.'}
+        </AlertDescription>
+      </Alert>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Add Office Form */}

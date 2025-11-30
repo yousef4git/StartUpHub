@@ -1,0 +1,263 @@
+[
+  {
+    "id": "company-001",
+    "name": "TechFlow Solutions",
+    "description": "شركة متخصصة في تطوير حلول التكنولوجيا المالية، تقدم خدمات الدفع الإلكتروني والحلول المصرفية الرقمية للشركات في المنطقة.",
+    "foundedYear": 2022,
+    "industry": "FinTech",
+    "stage": "Series A",
+    "employeeCount": 25,
+    "location": "الرياض، المملكة العربية السعودية",
+    "website": "https://techflow.sa",
+    "logo": "/images/companies/techflow-logo.png",
+    "founders": [
+      {
+        "name": "أحمد السعدون",
+        "title": "الرئيس التنفيذي",
+        "linkedin": "https://linkedin.com/in/ahmed-alsaadoun"
+      },
+      {
+        "name": "فاطمة الزهراني",
+        "title": "مديرة التكنولوجيا",
+        "linkedin": "https://linkedin.com/in/fatma-alzahrani"
+      }
+    ],
+    "achievements": [
+      "جائزة أفضل شركة ناشئة في قطاع التكنولوجيا المالية 2024",
+      "تمويل بقيمة 5 ملايين ريال سعودي",
+      "شراكة مع 3 بنوك كبرى"
+    ],
+    "lookingFor": ["مطورين", "مستثمرين", "شركاء تقنيين"],
+    "images": [
+      "/images/companies/techflow-1.jpg",
+      "/images/companies/techflow-2.jpg",
+      "/images/companies/techflow-3.jpg"
+    ]
+  },
+  {
+    "id": "company-002",
+    "name": "EduLearn Platform",
+    "description": "منصة تعليمية تفاعلية تستخدم الذكاء الاصطناعي لتخصيص تجربة التعلم لكل طالب، مع تركيز على التعليم في المملكة العربية السعودية.",
+    "foundedYear": 2021,
+    "industry": "EdTech",
+    "stage": "Seed",
+    "employeeCount": 15,
+    "location": "الرياض، المملكة العربية السعودية",
+    "website": "https://edulearn.sa",
+    "logo": "/images/companies/edulearn-logo.png",
+    "founders": [
+      {
+        "name": "سارة الخالدي",
+        "title": "المؤسس والرئيس التنفيذي",
+        "linkedin": "https://linkedin.com/in/sara-alkhalidi"
+      }
+    ],
+    "achievements": [
+      "أكثر من 10,000 طالب مسجل",
+      "شراكة مع 5 جامعات سعودية",
+      "جائزة الابتكار في التعليم 2023"
+    ],
+    "lookingFor": ["معلمين", "مطوري محتوى", "مستثمرين"],
+    "images": [
+      "/images/companies/edulearn-1.jpg",
+      "/images/companies/edulearn-2.jpg"
+    ]
+  },
+  {
+    "id": "company-003",
+    "name": "GreenTech Solutions",
+    "description": "شركة متخصصة في حلول الطاقة المتجددة والاستدامة البيئية، تقدم خدمات استشارية ومنتجات للانتقال نحو الطاقة النظيفة.",
+    "foundedYear": 2020,
+    "industry": "CleanTech",
+    "stage": "Series A",
+    "employeeCount": 35,
+    "location": "الرياض، المملكة العربية السعودية",
+    "website": "https://greentech.sa",
+    "logo": "/images/companies/greentech-logo.png",
+    "founders": [
+      {
+        "name": "محمد العمري",
+        "title": "المؤسس والرئيس التنفيذي",
+        "linkedin": "https://linkedin.com/in/mohammed-alomari"
+      },
+      {
+        "name": "لينا السبيعي",
+        "title": "مديرة العمليات",
+        "linkedin": "https://linkedin.com/in/lina-alsubaie"
+      }
+    ],
+    "achievements": [
+      "تنفيذ مشاريع بقيمة 50 مليون ريال",
+      "شهادة الاستدامة الدولية ISO 14001",
+      "جائزة أفضل شركة خضراء 2024"
+    ],
+    "lookingFor": ["مهندسين", "باحثين", "شركاء تجاريين"],
+    "images": [
+      "/images/companies/greentech-1.jpg",
+      "/images/companies/greentech-2.jpg",
+      "/images/companies/greentech-3.jpg"
+    ]
+  },
+  {
+    "id": "company-004",
+    "name": "MediCare AI",
+    "description": "شركة متخصصة في تطوير حلول الذكاء الاصطناعي في مجال الرعاية الصحية، تقدم أدوات تشخيصية وتحليلية للمستشفيات والعيادات.",
+    "foundedYear": 2023,
+    "industry": "HealthTech",
+    "stage": "Pre-seed",
+    "employeeCount": 12,
+    "location": "الرياض، المملكة العربية السعودية",
+    "website": "https://medicareai.sa",
+    "logo": "/images/companies/medicare-logo.png",
+    "founders": [
+      {
+        "name": "د. نورة العتيبي",
+        "title": "المؤسس والرئيس التنفيذي",
+        "linkedin": "https://linkedin.com/in/dr-noura-alotaibi"
+      },
+      {
+        "name": "خالد الزهراني",
+        "title": "مدير التكنولوجيا",
+        "linkedin": "https://linkedin.com/in/khaled-alzahrani"
+      }
+    ],
+    "achievements": [
+      "براءة اختراع في التشخيص الطبي بالذكاء الاصطناعي",
+      "شراكة مع مستشفى الملك فيصل التخصصي",
+      "تمويل أولي بقيمة 2 مليون ريال"
+    ],
+    "lookingFor": ["أطباء", "مهندسي برمجيات", "علماء بيانات"],
+    "images": [
+      "/images/companies/medicare-1.jpg",
+      "/images/companies/medicare-2.jpg"
+    ]
+  },
+  {
+    "id": "company-005",
+    "name": "LogiFlow",
+    "description": "منصة لوجستية ذكية تربط التجار والموردين مع شركات الشحن، تقدم حلولاً مبتكرة لإدارة سلاسل التوريد في المنطقة.",
+    "foundedYear": 2022,
+    "industry": "Logistics",
+    "stage": "Series A",
+    "employeeCount": 28,
+    "location": "الرياض، المملكة العربية السعودية",
+    "website": "https://logiflow.sa",
+    "logo": "/images/companies/logiflow-logo.png",
+    "founders": [
+      {
+        "name": "عبدالله الشمري",
+        "title": "المؤسس والرئيس التنفيذي",
+        "linkedin": "https://linkedin.com/in/abdullah-alshamri"
+      }
+    ],
+    "achievements": [
+      "أكثر من 500 عميل تجاري",
+      "تغطية 90% من أسواق المملكة",
+      "توفير 30% من تكاليف الشحن للعملاء"
+    ],
+    "lookingFor": ["مطوري تطبيقات", "محللي بيانات", "ممثلي مبيعات"],
+    "images": [
+      "/images/companies/logiflow-1.jpg",
+      "/images/companies/logiflow-2.jpg"
+    ]
+  },
+  {
+    "id": "company-006",
+    "name": "BeautyTech",
+    "description": "منصة تجارة إلكترونية متخصصة في منتجات العناية بالبشرة والجمال، تجمع بين التكنولوجيا والعناية الشخصية لتقديم تجربة تسوق فريدة.",
+    "foundedYear": 2021,
+    "industry": "E-commerce",
+    "stage": "Seed",
+    "employeeCount": 18,
+    "location": "الرياض، المملكة العربية السعودية",
+    "website": "https://beautytech.sa",
+    "logo": "/images/companies/beautytech-logo.png",
+    "founders": [
+      {
+        "name": "نورة السبيعي",
+        "title": "المؤسس والرئيس التنفيذي",
+        "linkedin": "https://linkedin.com/in/noura-alsubaie"
+      },
+      {
+        "name": "مريم الخالدي",
+        "title": "مديرة التسويق",
+        "linkedin": "https://linkedin.com/in/maryam-alkhalidi"
+      }
+    ],
+    "achievements": [
+      "أكثر من 50,000 عميل نشط",
+      "شراكة مع أكبر العلامات التجارية العالمية",
+      "نمو بنسبة 300% في السنة الأولى"
+    ],
+    "lookingFor": ["مصممي واجهات", "متخصصي تسويق", "محللي بيانات"],
+    "images": [
+      "/images/companies/beautytech-1.jpg",
+      "/images/companies/beautytech-2.jpg",
+      "/images/companies/beautytech-3.jpg"
+    ]
+  },
+  {
+    "id": "company-007",
+    "name": "AgriTech Solutions",
+    "description": "شركة متخصصة في تطبيق التكنولوجيا في القطاع الزراعي، تقدم حلولاً مبتكرة للزراعة الذكية والإنتاج المستدام في المنطقة.",
+    "foundedYear": 2020,
+    "industry": "AgriTech",
+    "stage": "Series B",
+    "employeeCount": 42,
+    "location": "الرياض، المملكة العربية السعودية",
+    "website": "https://agritech.sa",
+    "logo": "/images/companies/agritech-logo.png",
+    "founders": [
+      {
+        "name": "سالم الدوسري",
+        "title": "المؤسس والرئيس التنفيذي",
+        "linkedin": "https://linkedin.com/in/salem-aldosari"
+      },
+      {
+        "name": "هند العتيبي",
+        "title": "مديرة البحث والتطوير",
+        "linkedin": "https://linkedin.com/in/hind-alotaibi"
+      }
+    ],
+    "achievements": [
+      "زيادة الإنتاج الزراعي بنسبة 40% لدى العملاء",
+      "شراكة مع وزارة البيئة والمياه والزراعة",
+      "جوائز دولية في الابتكار الزراعي"
+    ],
+    "lookingFor": ["مهندسي زراعة", "علماء بيانات", "مطوري برمجيات"],
+    "images": [
+      "/images/companies/agritech-1.jpg",
+      "/images/companies/agritech-2.jpg",
+      "/images/companies/agritech-3.jpg"
+    ]
+  },
+  {
+    "id": "company-008",
+    "name": "RealEstate AI",
+    "description": "منصة ذكية للعقارات تستخدم الذكاء الاصطناعي لمساعدة المشترين والبائعين في اتخاذ قرارات مستنيرة في سوق العقارات السعودي.",
+    "foundedYear": 2023,
+    "industry": "PropTech",
+    "stage": "Pre-seed",
+    "employeeCount": 8,
+    "location": "الرياض، المملكة العربية السعودية",
+    "website": "https://realestateai.sa",
+    "logo": "/images/companies/realestateai-logo.png",
+    "founders": [
+      {
+        "name": "فهد الشمراني",
+        "title": "المؤسس والرئيس التنفيذي",
+        "linkedin": "https://linkedin.com/in/fahad-alshammari"
+      }
+    ],
+    "achievements": [
+      "تحليل أكثر من 10,000 عقار",
+      "دقة تنبؤات بنسبة 95%",
+      "شراكة مع مكاتب عقارية رائدة"
+    ],
+    "lookingFor": ["مهندسي برمجيات", "محللي بيانات", "مطوري AI"],
+    "images": [
+      "/images/companies/realestateai-1.jpg",
+      "/images/companies/realestateai-2.jpg"
+    ]
+  }
+]

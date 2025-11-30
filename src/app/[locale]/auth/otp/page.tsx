@@ -44,7 +44,6 @@ export default function OTPAuthPage() {
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       // In production, send OTP via email
-      console.log('Sending OTP to:', email);
 
       setStep('otp');
     } catch (err) {
@@ -70,7 +69,6 @@ export default function OTPAuthPage() {
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       // For demo, accept any 6-digit code
-      console.log('Verifying OTP:', otp);
 
       // Store user session (in production, use proper session management)
       localStorage.setItem('userEmail', email);
